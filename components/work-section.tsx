@@ -24,7 +24,7 @@ export function WorkSection() {
   );
 
   return (
-    <section id="work" className="bg-neutral-50 py-24 md:py-36" aria-labelledby="work-title">
+    <section id="work" className="wave-work-section bg-neutral-50 py-24 md:py-36" aria-labelledby="work-title">
       <div className="container">
         <div className="mb-10 flex flex-col gap-7 lg:flex-row lg:items-end lg:justify-between">
           <div>
