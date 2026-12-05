@@ -267,3 +267,25 @@ html[dir='rtl'] .wave-title,html[dir='rtl'] .wave-section-title,html[dir='rtl'] 
 html[dir='rtl'] .wave-hero-topline,html[dir='rtl'] .wave-hero-bottom,html[dir='rtl'] .wave-art-caption,html[dir='rtl'] .wave-art-foot{direction:rtl}
 html[dir='rtl'] .wave-capability,html[dir='rtl'] .wave-ai-list article,html[dir='rtl'] .wave-principles>div{direction:rtl}
 html[dir='rtl'] .wave-process-icon{right:auto;left:0}
+
+
+/* Project gallery styling to carry the same bolder creative direction. */
+.wave-work-section{background:#e7e8df!important}
+.wave-work-section #work-title{font-size:clamp(3.2rem,6vw,6.2rem);line-height:.85;letter-spacing:-.085em}
+.wave-work-section .container>div:first-child>div:first-child>div:first-child{color:#77816f}
+.wave-work-section .container>div:first-child p{color:#687166}
+.wave-work-section article.group{border:1px solid #d2d7cc;border-radius:3px;background:#f7f7f2;box-shadow:0 8px 24px rgba(24,30,22,.045)}
+.wave-work-section article.group:hover{box-shadow:0 22px 45px rgba(24,30,22,.12);border-color:#aeb9a5}
+.wave-work-section .project-card-preview{border-radius:0;background:#d9ddd3}
+.wave-work-section .project-card-content{background:#f7f7f2}
+.wave-work-section .project-card-content h3{font-size:1.35rem;letter-spacing:-.05em}
+.wave-work-section .project-card-content .project-card-description{color:#697165}
+.wave-work-section .project-card-content .rounded-full{border-radius:2px}
+.wave-work-section .project-card-content .border-t{border-color:#dfe2d9}
+.wave-work-section .project-card-open span{border-radius:2px;background:#d6ff38;color:#171916}
+.wave-work-section .project-card-meta>span{border-radius:2px}
+.wave-work-section .project-browser-bar{background:#171916}
+.wave-work-section .filter-pill{border-radius:2px;border-color:#c7cec0;background:transparent;color:#586354;font-size:9px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+.wave-work-section .filter-pill.active{background:#171916;border-color:#171916;color:#d6ff38}
+.wave-work-section .filter-pill:hover{border-color:#71866a;color:#171916}
+@media(max-width:700px){.wave-work-section #work-title{font-size:clamp(3rem,14vw,5rem)}.wave-work-section article.group{border-radius:2px}.wave-work-section .project-card-content h3{font-size:1.2rem}}
