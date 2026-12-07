@@ -14,6 +14,9 @@ type ContactFormLabels = {
   openedLabel: string;
   fallbackNote: string;
   whatsappLabel: string;
+  formLabel: string;
+  emailLabel: string;
+  briefLabel: string;
 };
 
 type ContactFormProps = {
@@ -21,6 +24,7 @@ type ContactFormProps = {
   serviceOptions?: readonly string[];
   serviceLabel?: string;
   labels?: Partial<ContactFormLabels>;
+  locale?: 'en' | 'ar';
 };
 
 export function ContactForm({
@@ -28,6 +32,7 @@ export function ContactForm({
   serviceOptions = [],
   serviceLabel = 'Service of interest',
   labels = {},
+  locale = 'en',
 }: ContactFormProps = {}) {
   const text: ContactFormLabels = {
     intro: 'Have a product, store, AI idea or digital experience in mind? Share a few details and your mail app will open a ready-to-send inquiry.',
@@ -39,6 +44,9 @@ export function ContactForm({
     openedLabel: 'Email opened',
     fallbackNote: 'This opens your email app with the details filled in; it does not send anything automatically.',
     whatsappLabel: 'Prefer WhatsApp? Let’s talk.',
+    formLabel: 'Project inquiry',
+    emailLabel: 'Your email',
+    briefLabel: 'A short project description',
     ...labels,
   };
   const [email, setEmail] = useState('');
@@ -53,15 +61,15 @@ export function ContactForm({
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     if (!email.trim()) return;
-    const subject = encodeURIComponent('Project Inquiry — Ahmed Mohy');
-    const body = encodeURIComponent([
-      'Hello Ahmed,',
-      '',
-      'My email is ' + email.trim() + '.',
+    const subject = encodeURIComponent(locale === 'ar' ? 'طلب مشروع — أحمد محي' : 'Project Inquiry — Ahmed Mohy');
+    const body = encodeURIComponent(locale === 'ar' ? [
+      'مرحباً أحمد،', '', 'بريدي الإلكتروني: ' + email.trim() + '.',
+      service ? 'الخدمة المطلوبة: ' + service : '',
+      message.trim() ? 'تفاصيل المشروع: ' + message.trim() : '', '', 'أرغب في مناقشة مشروع.'
+    ].filter(Boolean).join('\n') : [
+      'Hello Ahmed,', '', 'My email is ' + email.trim() + '.',
       service ? 'Service of interest: ' + service : '',
-      message.trim() ? 'Project brief: ' + message.trim() : '',
-      '',
-      'I would like to discuss a project.',
+      message.trim() ? 'Project brief: ' + message.trim() : '', '', 'I would like to discuss a project.'
     ].filter(Boolean).join('\n'));
     window.location.href = 'mailto:' + site.email + '?subject=' + subject + '&body=' + body;
     setOpened(true);
@@ -70,7 +78,7 @@ export function ContactForm({
   return (
     <div className="contact-form-advanced">
       <p className="max-w-xl leading-relaxed text-[var(--ink-soft)]">{text.intro}</p>
-      <form onSubmit={handleSubmit} className="mt-7 flex flex-col gap-3" aria-label="Project inquiry">
+      <form onSubmit={handleSubmit} className="mt-7 flex flex-col gap-3" aria-label={text.formLabel}>
         {serviceOptions.length > 0 && (
           <div className="flex flex-col gap-2">
             <label htmlFor="project-service" className="text-xs font-medium text-[var(--fg)]">{text.serviceLabel}</label>
@@ -80,9 +88,9 @@ export function ContactForm({
             </select>
           </div>
         )}
-        <label className="sr-only" htmlFor="email">Your email</label>
+        <label className="sr-only" htmlFor="email">{text.emailLabel}</label>
         <input id="email" name="email" type="email" required autoComplete="email" value={email} onChange={(event) => { setEmail(event.target.value); setOpened(false); }} placeholder={text.emailPlaceholder} className="min-h-12 w-full rounded-xl border border-[var(--line-strong)] bg-white px-4 text-[var(--fg)] outline-none placeholder:text-[var(--muted)] focus:border-[var(--accent)] focus:ring-4 focus:ring-[rgba(66,102,83,.1)]" />
-        <label className="sr-only" htmlFor="project-brief">A short project description</label>
+        <label className="sr-only" htmlFor="project-brief">{text.briefLabel}</label>
         <textarea id="project-brief" name="message" rows={3} value={message} onChange={(event) => { setMessage(event.target.value); setOpened(false); }} placeholder={text.projectPlaceholder} className="w-full resize-y rounded-xl border border-[var(--line-strong)] bg-white px-4 py-3 text-sm text-[var(--fg)] outline-none placeholder:text-[var(--muted)] focus:border-[var(--accent)] focus:ring-4 focus:ring-[rgba(66,102,83,.1)]" />
         <button type="submit" className="btn btn-primary min-h-12 w-full">{opened ? <><Check size={15} /> {text.openedLabel}</> : <>{text.prepareLabel} <ArrowUpRight size={15} /></>}</button>
       </form>
