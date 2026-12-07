@@ -1,12 +1,12 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import {
   ArrowDown, ArrowRight, ArrowUpRight, Bot, Check, ChevronDown, Code2,
   Globe2, Layers3, MessageCircle, Palette, Search, Send, ShoppingBag,
   Sparkles, Workflow, X,
 } from 'lucide-react';
-import { Hero3D } from '@/components/hero';
+import { CinematicLaptop } from './cinematic-laptop';
 import { ContactForm } from '@/components/contact-form';
 import { PortfolioChatbot } from '@/components/portfolio-chatbot';
 import { projects, services, process, aiProjects } from '@/data/projects';
@@ -155,12 +155,24 @@ export default function RedesignSite() {
   const [activeCategory, setActiveCategory] = useState<Category>('all');
   const [activeService, setActiveService] = useState(0);
   const [query, setQuery] = useState('');
+  const [activeNav, setActiveNav] = useState('cinematic-hero');
+
+  useEffect(() => {
+    const ids = ['cinematic-hero', 'about', 'services', 'work', 'process', 'contact'];
+    const elements = ids.map((id) => document.getElementById(id)).filter((element): element is HTMLElement => Boolean(element));
+    const observer = new IntersectionObserver((entries) => {
+      const current = entries.filter((entry) => entry.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+      if (current) setActiveNav(current.target.id);
+    }, { rootMargin: '-30% 0px -58% 0px', threshold: [0, .2, .45, .7] });
+    elements.forEach((element) => observer.observe(element));
+    return () => observer.disconnect();
+  }, []);
   const visibleProjects = useMemo(() => projects.filter((project) =>
     matchesCategory(project.category, activeCategory) &&
     (!query.trim() || `${project.name} ${project.description} ${project.tag}`.toLowerCase().includes(query.toLowerCase())),
   ), [activeCategory, query]);
 
-  const navIds = ['top', 'about', 'services', 'work', 'process', 'contact'];
+  const navIds = ['cinematic-hero', 'about', 'services', 'work', 'process', 'contact'];
   const icons = [Code2, Bot, Workflow, Layers3, Palette];
 
   return (
@@ -169,7 +181,7 @@ export default function RedesignSite() {
       <aside className="fixed inset-y-0 start-0 z-50 hidden w-[88px] flex-col items-center justify-between border-e border-black/10 bg-[#f4f1e9]/90 py-7 backdrop-blur-xl lg:flex">
         <a href="#top" className="grid h-11 w-11 place-items-center rounded-full bg-[#171a19] text-sm font-semibold tracking-tight text-white" aria-label="Ahmed Mohy">AM</a>
         <nav aria-label="Main navigation" className="flex flex-col items-center gap-7">
-          {navIds.map((id, i) => <a key={id} href={`#${id}`} title={t.nav[i]} className="group relative grid h-10 w-10 place-items-center rounded-full text-[#777970] transition hover:bg-[#171a19] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8b9b70]"><span className="text-[10px] font-semibold tracking-widest">0{i + 1}</span><span className="pointer-events-none absolute start-12 whitespace-nowrap rounded-full bg-[#171a19] px-3 py-2 text-xs text-white opacity-0 shadow-lg transition group-hover:opacity-100">{t.nav[i]}</span></a>)}
+          {navIds.map((id, i) => <a key={id} href={`#${id}`} title={t.nav[i]} aria-current={activeNav === id ? 'location' : undefined} className={`group relative grid h-10 w-10 place-items-center rounded-full transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8b9b70] ${activeNav === id ? 'bg-[#171a19] text-white' : 'text-[#777970] hover:bg-[#171a19] hover:text-white'}`}><span className="text-[10px] font-semibold tracking-widest">0{i + 1}</span><span className="pointer-events-none absolute start-12 whitespace-nowrap rounded-full bg-[#171a19] px-3 py-2 text-xs text-white opacity-0 shadow-lg transition group-hover:opacity-100">{t.nav[i]}</span></a>)}
         </nav>
         <button onClick={switchLanguage} className="rounded-full border border-black/15 px-3 py-2 text-[10px] font-semibold tracking-wide hover:bg-white" aria-label="Switch language">{ar ? 'EN' : 'عربي'}</button>
       </aside>
@@ -180,36 +192,13 @@ export default function RedesignSite() {
           <div className="flex items-center gap-3">
             <span className="hidden items-center gap-2 text-[10px] font-medium uppercase tracking-[.16em] text-[#74766f] sm:inline-flex"><i className="h-1.5 w-1.5 rounded-full bg-[#7b9463]" />{t.available}</span>
             <a href="#contact" className="inline-flex min-h-10 items-center gap-2 rounded-full bg-[#171a19] px-4 text-xs font-medium text-white transition hover:bg-[#465044]">{t.contact}<ArrowUpRight size={14} /></a>
-            <button onClick={() => window.dispatchEvent(new CustomEvent('portfolio-language-change', { detail: ar ? 'en' : 'ar' }))} className="rounded-full border border-black/15 px-3 py-2 text-[10px] font-semibold lg:hidden">{ar ? 'EN' : 'عربي'}</button>
+            <button onClick={switchLanguage} className="rounded-full border border-black/15 px-3 py-2 text-[10px] font-semibold lg:hidden">{ar ? 'EN' : 'عربي'}</button>
           </div>
         </div>
       </header>
 
       <div id="main-content" className="lg:ps-[88px]">
-        <section aria-labelledby="hero-title" className="relative min-h-[850px] overflow-hidden bg-[#171a19] pt-[68px] text-white">
-          <div className="absolute inset-0 opacity-30" style={{ backgroundImage: 'linear-gradient(rgba(255,255,255,.06) 1px, transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px)', backgroundSize: '72px 72px' }} />
-          <div className="absolute -end-40 top-28 h-[560px] w-[560px] rounded-full bg-[#8c9d75]/20 blur-[100px]" />
-          <div className="relative mx-auto flex min-h-[780px] max-w-[1440px] flex-col justify-between px-5 pb-10 pt-20 sm:px-8 lg:px-12 lg:pt-24">
-            <div className="flex flex-wrap items-center justify-between gap-4 text-[10px] uppercase tracking-[.18em] text-white/45"><span>{t.eyebrow}</span><span>{t.location}</span></div>
-            <div className="grid items-center gap-12 py-16 lg:grid-cols-[1.1fr_.9fr]">
-              <div className="relative z-10">
-                <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/15 px-3 py-2 text-[10px] uppercase tracking-[.14em] text-white/65"><Sparkles size={13} className="text-[#c4d39e]" /> {t.available}</div>
-                <h1 id="hero-title" className="max-w-[850px] text-[clamp(3.5rem,8vw,7.8rem)] font-semibold leading-[.92] tracking-[-.075em]">{t.headlineA}<br /><span className="font-serif font-normal italic text-[#c4d39e]">{t.headlineB}.</span></h1>
-                <div className="mt-9 flex max-w-2xl flex-col gap-7 sm:flex-row sm:items-end sm:justify-between">
-                  <p className="max-w-lg text-sm leading-7 text-white/60 sm:text-base">{t.intro}</p>
-                  <a href="#work" aria-label={t.explore} className="grid h-14 w-14 shrink-0 place-items-center rounded-full border border-white/25 transition hover:-translate-y-1 hover:bg-white hover:text-[#171a19]"><ArrowDown size={20} /></a>
-                </div>
-                <div className="mt-9 flex flex-wrap gap-3"><a href="#work" className="inline-flex min-h-12 items-center gap-2 rounded-full bg-[#c4d39e] px-5 text-xs font-semibold text-[#171a19] transition hover:bg-white">{t.explore}<ArrowUpRight size={15} /></a><a href="#contact" className="inline-flex min-h-12 items-center gap-2 rounded-full border border-white/25 px-5 text-xs font-semibold text-white transition hover:bg-white/10">{t.contact}<ArrowRight size={15} /></a></div>
-              </div>
-              <div className="relative mx-auto aspect-square w-full max-w-[540px] overflow-hidden rounded-[2rem] border border-white/10 bg-[#222825]">
-                <Hero3D />
-                <div className="pointer-events-none absolute inset-x-5 top-5 flex justify-between text-[9px] uppercase tracking-[.2em] text-white/45"><span>IDEA / 001</span><span>MAKE IT REAL</span></div>
-                <div className="pointer-events-none absolute inset-x-5 bottom-5 flex justify-between text-[9px] uppercase tracking-[.2em] text-white/45"><span>WEB · AI · COMMERCE</span><span>AM ✳</span></div>
-              </div>
-            </div>
-            <div className="flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-5 text-[9px] uppercase tracking-[.2em] text-white/40"><span>{t.scroll}</span><span>{t.proof}</span><span>01 — 09</span></div>
-          </div>
-        </section>
+        <CinematicLaptop locale={locale} />
 
         <section id="about" className="bg-[#f4f1e9] py-24 sm:py-32">
           <div className="mx-auto grid max-w-[1240px] gap-12 px-5 sm:px-8 lg:grid-cols-[.8fr_1.2fr] lg:gap-24 lg:px-12">
@@ -227,6 +216,22 @@ export default function RedesignSite() {
           </div>
         </section>
 
+        <section className="bg-[#0b0d12] px-5 py-20 text-white sm:px-8 sm:py-28 lg:px-12" aria-labelledby="ecosystem-title">
+          <div className="mx-auto max-w-[1240px]">
+            <p className="mb-6 text-[10px] font-semibold uppercase tracking-[.2em] text-[#56e5ff]">{ar ? 'منظومة مترابطة · 01—07' : 'ONE CONNECTED SYSTEM · 01—07'}</p>
+            <div className="grid gap-8 lg:grid-cols-[.8fr_1.2fr] lg:items-end">
+              <h2 id="ecosystem-title" className="max-w-xl text-4xl font-semibold leading-[1.02] tracking-[-.06em] sm:text-6xl">{ar ? 'كل ما يحتاجه عملك. شريك رقمي واحد.' : 'Everything Your Business Needs. One Digital Partner.'}</h2>
+              <p className="max-w-xl text-sm leading-7 text-white/55">{ar ? 'الخدمات تعمل معاً كرحلة واحدة: من تقديم المنتج بصرياً إلى جذب العملاء ومساعدتهم على اتخاذ القرار وتحسين التحويل.' : 'The services work as one journey: present the product clearly, attract the right people, help them decide, and improve the path to conversion.'}</p>
+            </div>
+            <div className="mt-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+              {(ar ? ['الموقع الإلكتروني','تصوير المنتجات','صناعة المحتوى','إدارة السوشيال ميديا','الإعلانات المدفوعة','مساعد المبيعات بالذكاء الاصطناعي','تحسين التحويل'] : ['Website','Product Photography','Content Creation','Social Media','Media Buying','AI Sales Assistant','Conversion Optimization']).map((step, index) => <div key={step} className="group relative flex min-h-[116px] flex-col justify-between overflow-hidden rounded-2xl border border-white/10 bg-white/[.035] p-5 transition hover:border-[#56e5ff]/50 hover:bg-white/[.07]">
+                <span className="text-[10px] text-[#56e5ff]">0{index + 1}</span><strong className="text-sm font-medium">{step}</strong><span className="absolute bottom-5 end-5 text-lg text-white/20 transition group-hover:text-[#56e5ff]">{index === 6 ? '↗' : '→'}</span>
+              </div>)}
+            </div>
+            <p className="mt-7 text-[10px] uppercase tracking-[.16em] text-white/35">{ar ? 'استراتيجية ← تجربة ← محتوى ← جذب ← متابعة ← تحسين' : 'STRATEGY  →  EXPERIENCE  →  CONTENT  →  ACQUISITION  →  FOLLOW-UP  →  OPTIMIZATION'}</p>
+          </div>
+        </section>
+
         <section id="work" className="bg-[#f4f1e9] py-24 sm:py-32">
           <div className="mx-auto max-w-[1240px] px-5 sm:px-8 lg:px-12">
             <p className="mb-7 text-[10px] font-semibold uppercase tracking-[.2em] text-[#828579]">{t.workTag}</p>
@@ -239,6 +244,13 @@ export default function RedesignSite() {
 
         <section className="bg-[#171a19] py-24 text-white sm:py-32">
           <div className="mx-auto grid max-w-[1240px] gap-12 px-5 sm:px-8 lg:grid-cols-[.8fr_1.2fr] lg:px-12"><div><p className="mb-7 text-[10px] font-semibold uppercase tracking-[.2em] text-white/40">{t.aiTag}</p><h2 className="max-w-md text-5xl font-semibold leading-[1.02] tracking-[-.065em] sm:text-6xl">{t.aiTitle}</h2><p className="mt-6 max-w-md text-sm leading-7 text-white/55">{t.aiIntro}</p><div className="mt-8 inline-flex items-center gap-2 rounded-full border border-white/15 px-3 py-2 text-[9px] uppercase tracking-[.16em] text-[#c4d39e]"><Sparkles size={13} /> HUMAN-LED · AI-POWERED</div></div><div className="divide-y divide-white/10 border-y border-white/10">{aiProjects.slice(0, 6).map((item, i) => <article key={item.name} className="flex items-center gap-5 py-6"><span className="text-[10px] text-[#c4d39e]">0{i + 1}</span><div className="flex-1"><h3 className="text-lg font-medium">{item.name}</h3><p className="mt-1 text-xs text-white/45">{item.sub}</p></div><ArrowUpRight size={17} className="text-white/45" /></article>)}</div></div>
+        </section>
+
+        <section className="bg-[#e7e4da] py-24 sm:py-32" aria-labelledby="growth-title">
+          <div className="mx-auto grid max-w-[1240px] gap-12 px-5 sm:px-8 lg:grid-cols-[.85fr_1.15fr] lg:px-12">
+            <div><p className="mb-7 text-[10px] font-semibold uppercase tracking-[.2em] text-[#828579]">{ar ? 'التسويق والنمو' : 'MARKETING & GROWTH'}</p><h2 id="growth-title" className="max-w-lg text-5xl font-semibold leading-[1.02] tracking-[-.065em] sm:text-6xl">{ar ? 'اجذب العملاء المناسبين. ثم حسّن كل خطوة.' : 'Reach the right people. Improve every next step.'}</h2><p className="mt-6 max-w-lg text-sm leading-7 text-[#777970]">{ar ? 'من تخطيط المحتوى وإدارة صفحات التواصل إلى إعلانات Meta وGoogle وتحليل الأداء وتحسين التحويل — ترتبط القرارات التسويقية بتجربة الموقع والمتجر.' : 'From content planning and social channel management to Meta and Google campaigns, performance analysis and conversion optimization — marketing decisions stay connected to the website and store experience.'}</p></div>
+            <div className="grid gap-0 border-y border-black/10 sm:grid-cols-2">{(ar ? [['إدارة السوشيال ميديا','استراتيجية، تقويم محتوى، نشر، تفاعل وتقارير.'],['الإعلانات المدفوعة','إدارة حملات Meta وGoogle واستهداف الجمهور.'],['الإنتاج الإبداعي','تصوير منتجات، فيديوهات قصيرة وتصميم إعلانات.'],['تحسين الأداء','تحليل رحلة العميل والصفحات ونقاط التحويل.']] : [['Social Media Management','Strategy, content calendars, publishing, community and reporting.'],['Media Buying','Meta and Google campaign management and audience targeting.'],['Creative Production','Product photography, short-form video and ad creatives.'],['Performance Optimization','Review the customer journey, landing pages and conversion points.']]).map(([title, description], index) => <article key={title} className="border-b border-black/10 py-7 sm:px-6 sm:odd:border-e sm:even:border-e-0"><span className="text-[10px] text-[#7c9064]">0{index + 1}</span><h3 className="mt-4 text-lg font-semibold">{title}</h3><p className="mt-3 text-xs leading-6 text-[#777970]">{description}</p></article>)}</div>
+          </div>
         </section>
 
         <section className="bg-[#e7e4da] py-24 sm:py-32"><div className="mx-auto grid max-w-[1240px] gap-12 px-5 sm:px-8 lg:grid-cols-2 lg:px-12"><div><p className="mb-7 text-[10px] font-semibold uppercase tracking-[.2em] text-[#828579]">{t.creativeTag}</p><h2 className="max-w-lg text-5xl font-semibold leading-[1.02] tracking-[-.065em] sm:text-6xl">{t.creativeTitle}</h2><p className="mt-6 max-w-lg text-sm leading-7 text-[#777970]">{t.creativeText}</p></div><div className="grid grid-cols-2 gap-3"><div className="flex aspect-[4/5] flex-col justify-between rounded-[1.5rem] bg-[#c9c5b8] p-5"><Palette size={21} /><span className="text-xs font-medium">ART DIRECTION</span></div><div className="mt-10 flex aspect-[4/5] flex-col justify-between rounded-[1.5rem] bg-[#b8c1a6] p-5"><Globe2 size={21} /><span className="text-xs font-medium">DIGITAL STORYTELLING</span></div></div></div></section>
@@ -254,7 +266,7 @@ export default function RedesignSite() {
         <footer className="bg-[#111412] py-8 text-white"><div className="mx-auto flex max-w-[1240px] flex-col gap-4 px-5 text-[9px] uppercase tracking-[.16em] text-white/40 sm:flex-row sm:items-center sm:justify-between sm:px-8 lg:px-12"><a href="#top" className="text-base font-semibold tracking-[-.04em] text-white">AHMED MOHY ✳</a><span>© {new Date().getFullYear()} {site.shortName}. ALL RIGHTS RESERVED.</span><span>{t.footer}</span></div></footer>
       </div>
 
-      <nav aria-label="Mobile navigation" className="fixed inset-x-3 bottom-[calc(.75rem+env(safe-area-inset-bottom))] z-[60] flex justify-center lg:hidden"><div className="flex max-w-full items-center gap-1 overflow-x-auto rounded-full border border-white/15 bg-[#171a19]/95 p-1.5 text-white shadow-2xl backdrop-blur-xl">{navIds.map((id, i) => <a key={id} href={`#${id}`} className="shrink-0 rounded-full px-3 py-2.5 text-[10px] text-white/75 transition hover:bg-white/15 hover:text-white">{t.nav[i]}</a>)}</div></nav>
+      <nav aria-label="Mobile navigation" className="fixed inset-x-3 bottom-[calc(.75rem+env(safe-area-inset-bottom))] z-[60] flex justify-center lg:hidden"><div className="flex max-w-full items-center gap-1 overflow-x-auto rounded-full border border-white/15 bg-[#171a19]/95 p-1.5 text-white shadow-2xl backdrop-blur-xl">{navIds.map((id, i) => <a key={id} href={`#${id}`} aria-current={activeNav === id ? 'location' : undefined} className={`shrink-0 rounded-full px-3 py-2.5 text-[10px] transition ${activeNav === id ? 'bg-white text-[#171a19]' : 'text-white/75 hover:bg-white/15 hover:text-white'}`}>{t.nav[i]}</a>)}</div></nav>
       <PortfolioChatbot />
     </main>
   );
