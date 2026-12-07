@@ -90,7 +90,7 @@ export function PortfolioChatbot() {
     <button
       type="button"
       onClick={() => setOpen(true)}
-      className="fixed bottom-[calc(4.5rem+env(safe-area-inset-bottom))] right-4 z-[70] inline-flex min-h-12 items-center gap-3 rounded-full border border-[var(--line-strong)] bg-[var(--fg)] px-5 py-3 text-sm text-white shadow-[0_18px_50px_rgba(20,18,15,.22)] transition-transform hover:-translate-y-1 focus-visible:-translate-y-0.5 sm:bottom-6 sm:right-6"
+      className="fixed bottom-[calc(6.25rem+env(safe-area-inset-bottom))] right-4 z-[70] inline-flex min-h-12 items-center gap-3 rounded-full border border-[var(--line-strong)] bg-[var(--fg)] px-5 py-3 text-sm text-white shadow-[0_18px_50px_rgba(20,18,15,.22)] transition-transform hover:-translate-y-1 focus-visible:-translate-y-0.5 sm:bottom-6 sm:right-6"
       aria-label="Open Ahmed AI Assistant"
     >
       <Bot size={17} /><span className="hidden sm:inline">Ask Ahmed AI</span><MessageCircle size={15} className="sm:hidden" />
