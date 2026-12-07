@@ -1,30 +1,66 @@
 'use client';
 
-import { FormEvent, useState } from 'react';
+import { FormEvent, useEffect, useState } from 'react';
 import { ArrowUpRight, Check, MessageCircle } from 'lucide-react';
 import { site } from '@/lib/site';
 
-export function ContactForm() {
+type ContactFormProps = {
+  defaultService?: string;
+  serviceOptions?: readonly string[];
+  serviceLabel?: string;
+};
+
+export function ContactForm({
+  defaultService = '',
+  serviceOptions = [],
+  serviceLabel = 'Service of interest',
+}: ContactFormProps = {}) {
   const [email, setEmail] = useState('');
+  const [service, setService] = useState(defaultService);
+  const [message, setMessage] = useState('');
   const [opened, setOpened] = useState(false);
+
+  useEffect(() => {
+    if (defaultService) setService(defaultService);
+  }, [defaultService]);
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     if (!email.trim()) return;
     const subject = encodeURIComponent('Project Inquiry — Ahmed Mohy');
-    const body = encodeURIComponent(`Hello Ahmed,\n\nMy email is ${email.trim()}.\n\nI would like to discuss a project.`);
-    window.location.href = `mailto:${site.email}?subject=${subject}&body=${body}`;
+    const body = encodeURIComponent([
+      'Hello Ahmed,',
+      '',
+      'My email is ' + email.trim() + '.',
+      service ? 'Service of interest: ' + service : '',
+      message.trim() ? 'Project brief: ' + message.trim() : '',
+      '',
+      'I would like to discuss a project.',
+    ].filter(Boolean).join('\n'));
+    window.location.href = 'mailto:' + site.email + '?subject=' + subject + '&body=' + body;
     setOpened(true);
   };
 
   return (
     <div className="contact-form-advanced">
-      <p className="max-w-xl leading-relaxed text-[var(--ink-soft)]">Have a product, store, AI idea or digital experience in mind? Share your email and your mail app will open a ready-to-send inquiry.</p>
-      <form onSubmit={handleSubmit} className="mt-8 flex flex-col gap-3 sm:flex-row" aria-label="Project inquiry">
+      <p className="max-w-xl leading-relaxed text-[var(--ink-soft)]">Have a product, store, AI idea or digital experience in mind? Share a few details and your mail app will open a ready-to-send inquiry.</p>
+      <form onSubmit={handleSubmit} className="mt-7 flex flex-col gap-3" aria-label="Project inquiry">
+        {serviceOptions.length > 0 && (
+          <div className="flex flex-col gap-2">
+            <label htmlFor="project-service" className="text-xs font-medium text-[var(--fg)]">{serviceLabel}</label>
+            <select id="project-service" name="service" value={service} onChange={(event) => { setService(event.target.value); setOpened(false); }} className="min-h-12 w-full rounded-xl border border-[var(--line-strong)] bg-white px-4 text-sm text-[var(--fg)] outline-none focus:border-[var(--accent)] focus:ring-4 focus:ring-[rgba(66,102,83,.1)]">
+              <option value="">Select a service</option>
+              {serviceOptions.map((option) => <option key={option} value={option}>{option}</option>)}
+            </select>
+          </div>
+        )}
         <label className="sr-only" htmlFor="email">Your email</label>
-        <input id="email" name="email" type="email" required autoComplete="email" value={email} onChange={(event) => { setEmail(event.target.value); setOpened(false); }} placeholder="Your email" className="min-h-12 min-w-0 flex-1 rounded-full border border-[var(--line-strong)] bg-white px-5 text-[var(--fg)] outline-none placeholder:text-[var(--muted)] focus:border-[var(--accent)] focus:ring-4 focus:ring-[rgba(66,102,83,.1)]" />
-        <button type="submit" className="btn btn-primary min-h-12" aria-label="Open project inquiry email">{opened ? <><Check size={15} /> Email opened</> : <>Email me <ArrowUpRight size={15} /></>}</button>
+        <input id="email" name="email" type="email" required autoComplete="email" value={email} onChange={(event) => { setEmail(event.target.value); setOpened(false); }} placeholder="Your email" className="min-h-12 w-full rounded-xl border border-[var(--line-strong)] bg-white px-4 text-[var(--fg)] outline-none placeholder:text-[var(--muted)] focus:border-[var(--accent)] focus:ring-4 focus:ring-[rgba(66,102,83,.1)]" />
+        <label className="sr-only" htmlFor="project-brief">A short project description</label>
+        <textarea id="project-brief" name="message" rows={3} value={message} onChange={(event) => { setMessage(event.target.value); setOpened(false); }} placeholder="A little about your project (optional)" className="w-full resize-y rounded-xl border border-[var(--line-strong)] bg-white px-4 py-3 text-sm text-[var(--fg)] outline-none placeholder:text-[var(--muted)] focus:border-[var(--accent)] focus:ring-4 focus:ring-[rgba(66,102,83,.1)]" />
+        <button type="submit" className="btn btn-primary min-h-12 w-full">{opened ? <><Check size={15} /> Email opened</> : <>Prepare project inquiry <ArrowUpRight size={15} /></>}</button>
       </form>
+      <p className="mt-3 text-[11px] leading-5 text-[var(--muted)]">This opens your email app with the details filled in; it does not send anything automatically.</p>
       <a href={site.whatsapp} target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex items-center gap-2 text-sm text-[var(--ink-soft)] transition-colors hover:text-[var(--fg)]"><MessageCircle size={15} /> Prefer WhatsApp? Let&apos;s talk.</a>
     </div>
   );
