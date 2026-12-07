@@ -11,6 +11,7 @@ type Locale = PortfolioLocale;
 
 function ScreenContent({ locale }: { locale: Locale }) {
   const screen = cinematicCopy[locale].screen;
+  const ar = locale === 'ar';
   const tags = screen.tags;
   const lines = screen.lines;
   return (
