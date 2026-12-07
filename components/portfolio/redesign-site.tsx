@@ -144,6 +144,14 @@ export default function RedesignSite() {
   const locale = useLocale();
   const ar = locale === 'ar';
   const t = copy[ar ? 'ar' : 'en'];
+  const switchLanguage = () => {
+    const next = ar ? 'en' : 'ar';
+    window.localStorage.setItem('ahmed-language', next);
+    document.cookie = `ahmed-language=${next}; Path=/; Max-Age=31536000; SameSite=Lax`;
+    document.documentElement.lang = next;
+    document.documentElement.dir = next === 'ar' ? 'rtl' : 'ltr';
+    window.dispatchEvent(new CustomEvent('portfolio-language-change', { detail: next }));
+  };
   const [activeCategory, setActiveCategory] = useState<Category>('all');
   const [activeService, setActiveService] = useState(0);
   const [query, setQuery] = useState('');
@@ -163,7 +171,7 @@ export default function RedesignSite() {
         <nav aria-label="Main navigation" className="flex flex-col items-center gap-7">
           {navIds.map((id, i) => <a key={id} href={`#${id}`} title={t.nav[i]} className="group relative grid h-10 w-10 place-items-center rounded-full text-[#777970] transition hover:bg-[#171a19] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8b9b70]"><span className="text-[10px] font-semibold tracking-widest">0{i + 1}</span><span className="pointer-events-none absolute start-12 whitespace-nowrap rounded-full bg-[#171a19] px-3 py-2 text-xs text-white opacity-0 shadow-lg transition group-hover:opacity-100">{t.nav[i]}</span></a>)}
         </nav>
-        <button onClick={() => window.dispatchEvent(new CustomEvent('portfolio-language-change', { detail: ar ? 'en' : 'ar' }))} className="rounded-full border border-black/15 px-3 py-2 text-[10px] font-semibold tracking-wide hover:bg-white" aria-label="Switch language">{ar ? 'EN' : 'عربي'}</button>
+        <button onClick={switchLanguage} className="rounded-full border border-black/15 px-3 py-2 text-[10px] font-semibold tracking-wide hover:bg-white" aria-label="Switch language">{ar ? 'EN' : 'عربي'}</button>
       </aside>
 
       <header className="fixed inset-x-0 top-0 z-40 border-b border-black/5 bg-[#f4f1e9]/85 backdrop-blur-xl lg:start-[88px]">
