@@ -13,118 +13,11 @@ import { PortfolioChatbot } from '@/components/portfolio-chatbot';
 import { projects, services, process, aiProjects } from '@/data/projects';
 import { site } from '@/lib/site';
 import { useLocale } from '@/locales/use-locale';
+import { portfolioCopy } from '@/locales/portfolio-copy';
 
 type Category = 'all' | 'web' | 'ecommerce' | 'shopify' | 'uiux' | 'growth';
 
-const copy = {
-  en: {
-    nav: ['Home', 'About', 'Services', 'Selected work', 'Process', 'Contact'],
-    available: 'AVAILABLE FOR SELECTED PROJECTS',
-    location: 'CAIRO, EGYPT · WORKING WORLDWIDE',
-    eyebrow: 'DIGITAL PRODUCTS · AI · CREATIVE TECHNOLOGY',
-    headlineA: 'Websites that',
-    headlineB: 'move business',
-    intro: 'I’m Ahmed Mohy Eldin — an IT and digital solutions specialist building thoughtful websites, intelligent products and digital experiences that help businesses move forward.',
-    explore: 'Explore selected work', contact: 'Start a project',
-    scroll: 'SCROLL TO EXPLORE',
-    proof: 'STRATEGY · DESIGN · ENGINEERING · GROWTH',
-    aboutTag: '01 / THE THINKING',
-    aboutTitle: 'Technology with a business point of view.',
-    aboutLead: 'Good digital work starts with understanding what needs to change.',
-    aboutText: 'I bring software engineering, AI, e-commerce and user experience together to solve practical business problems. From the first conversation to launch and iteration, every decision should have a reason — and every interaction should feel clear.',
-    principles: ['Strategy before screens', 'Built around real people', 'Performance by design', 'Made to keep evolving'],
-    serviceTag: '02 / WHAT I DO',
-    serviceTitle: 'One connected skill set. Multiple ways to grow.',
-    serviceIntro: 'Choose a capability to see the problem it solves and what a project can include.',
-    solve: 'THE OPPORTUNITY', receive: 'WHAT YOU GET', connectLabel: 'HOW IT CONNECTS', projectLabel: 'RELEVANT EXPERIENCE', inquire: 'Discuss this service',
-    workTag: '03 / SELECTED WORK', workTitle: 'Real work. Real businesses.',
-    workIntro: 'A selection of websites, commerce experiences and digital products. Explore the live projects.',
-    all: 'All work', web: 'Web', ecommerce: 'E-commerce', shopify: 'Shopify', uiux: 'UI/UX', growth: 'Growth',
-    viewProject: 'Visit project', caseStudy: 'Project details',
-    aiTag: '04 / INTELLIGENCE', aiTitle: 'AI that earns its place.',
-    aiIntro: 'Practical AI systems should remove friction, support teams and make better work possible — not just add another dashboard.',
-    creativeTag: '05 / CREATIVE PRODUCTION', creativeTitle: 'Make the brand feel as good as it works.',
-    creativeText: 'Product photography direction, visual content and digital storytelling that connect a brand’s identity to the customer experience.',
-    processTag: '06 / THE APPROACH', processTitle: 'Discover. Design. Build. Grow.',
-    processIntro: 'A clear process keeps the work connected to the outcome.',
-    whyTag: '07 / WHY WORK TOGETHER', whyTitle: 'Clear thinking. Careful execution.',
-    whyText: 'You get a hands-on partner who can connect the business goal, the customer experience and the technology behind it.',
-    whyPoints: ['One point of contact from idea to launch', 'A practical mix of design and engineering', 'Transparent scope and communication', 'Built to be maintained and improved'],
-    faqTag: '08 / GOOD TO KNOW', faqTitle: 'A few useful answers.',
-    faqs: [
-      ['What kind of projects do you take on?', 'Websites, redesigns, e-commerce stores, AI assistants, workflow automation and digital product experiences.'],
-      ['Can you work with an existing website?', 'Yes. I can review the current experience, identify the highest-impact issues and plan a focused redesign or improvement.'],
-      ['Do you work with businesses outside Egypt?', 'Yes. I’m based in Cairo and work remotely with clients and teams worldwide.'],
-      ['How do we get started?', 'Send a short description of the project through the contact form or WhatsApp. I’ll reply with the next useful step.'],
-    ],
-    contactTag: '09 / YOUR MOVE', contactTitle: 'Have a good challenge?',
-    contactText: 'Tell me what you’re building, fixing or imagining. Let’s turn it into a clear next step.',
-    footer: 'BUILT WITH INTENTION · CAIRO, EGYPT',
-    categories: ['Software engineering', 'AI & data', 'AI sales automation', 'UI/UX & 3D', 'Marketing & commerce'],
-    serviceDetails: [
-      ['Custom websites, web apps, landing pages, Shopify stores, WordPress builds, UX/UI, integrations and technical care.', 'A digital experience that is slow, unclear, hard to update or disconnected from the way the business works.', 'A responsive, accessible website or store with clear structure, deployment and a maintainable foundation.', 'The website becomes the centre of the journey: it hosts the content, captures demand and connects to analytics and automation.', 'We Wave Agency — a real website and portfolio build.'],
-      ['AI assistants, customer support, lead qualification, document intelligence and connected workflows.', 'Customers wait for answers, teams repeat routine tasks or useful information is difficult to retrieve.', 'A practical AI assistant or workflow with clear boundaries, useful knowledge and a human handoff.', 'AI supports the website, CRM and messaging channels instead of becoming another isolated tool.', 'AI Sales Lab — explore the existing AI-focused experience.'],
-      ['Lead capture, qualification, product guidance, booking, follow-up and WhatsApp or CRM integrations.', 'Leads arrive without a consistent response, useful context or a clear next step.', 'A guided lead journey that collects intent, answers common questions and routes conversations to a person when needed.', 'Connects paid campaigns and website forms to follow-up so opportunities are not left in separate inboxes.', 'AI Sales Lab — explore the existing lead-assistant experience.'],
-      ['Premium interfaces, product experiences, responsive design systems, Three.js and interactive commerce.', 'A product or brand is difficult to understand, navigate or remember online.', 'A considered interface system with purposeful interactions, accessible controls and responsive behavior.', 'The visual system carries through the website, product pages, campaign landing pages and content.', 'SWAY Maverick — a visual-first fashion commerce experience.'],
-      ['Content strategy, social media management, product photography, short-form video, Meta and Google ads, analytics and conversion review.', 'A gap between the quality of the offer and how it is presented, discovered and followed up online.', 'A joined-up growth plan for content, creative, campaigns, customer journey and performance review.', 'Marketing brings the right audience to the digital experience; the website and automation help convert and retain interest.', 'LARO Cosmetics — a product-led commerce experience.'],
-    ],
-    assistant: 'Ask Ahmed AI',
-    languages: 'العربية',
-  },
-  ar: {
-    nav: ['الرئيسية', 'عنّي', 'الخدمات', 'أعمال مختارة', 'المنهجية', 'تواصل'],
-    available: 'متاح لمشاريع مختارة',
-    location: 'القاهرة، مصر · أعمل مع عملاء حول العالم',
-    eyebrow: 'منتجات رقمية · ذكاء اصطناعي · تقنية إبداعية',
-    headlineA: 'مواقع تصنع',
-    headlineB: 'فرقاً في الأعمال',
-    intro: 'أنا أحمد محي الدين — متخصص في حلول تقنية المعلومات والحلول الرقمية، أطور مواقع ومنتجات ذكية وتجارب رقمية تساعد الشركات على النمو.',
-    explore: 'استكشف أعمالي', contact: 'ابدأ مشروعك',
-    scroll: 'مرر لاستكشاف الموقع',
-    proof: 'استراتيجية · تصميم · برمجة · نمو',
-    aboutTag: '01 / الفكرة',
-    aboutTitle: 'تقنية تنطلق من فهم احتياجات العمل.',
-    aboutLead: 'العمل الرقمي الناجح يبدأ بفهم ما الذي نريد تحسينه.',
-    aboutText: 'أجمع بين هندسة البرمجيات والذكاء الاصطناعي والتجارة الإلكترونية وتجربة المستخدم لحل تحديات عملية. من أول نقاش وحتى الإطلاق والتطوير، لكل قرار هدف واضح ولكل تفاعل قيمة.',
-    principles: ['الاستراتيجية قبل التصميم', 'تجربة تتمحور حول الناس', 'الأداء من البداية', 'قابل للتطوير المستمر'],
-    serviceTag: '02 / الخدمات', serviceTitle: 'مهارات مترابطة تدعم نمو أعمالك.',
-    serviceIntro: 'اختر خدمة لمعرفة المشكلة التي تعالجها وما الذي يمكن أن يتضمنه المشروع.',
-    solve: 'الفرصة', receive: 'ما الذي ستحصل عليه', connectLabel: 'كيف ترتبط بباقي الخدمات', projectLabel: 'تجربة ذات صلة', inquire: 'ناقش هذه الخدمة',
-    workTag: '03 / أعمال مختارة', workTitle: 'مشاريع حقيقية لأعمال حقيقية.',
-    workIntro: 'مجموعة من المواقع وتجارب التجارة الإلكترونية والمنتجات الرقمية. يمكنك زيارة المشاريع الفعلية.',
-    all: 'كل الأعمال', web: 'مواقع', ecommerce: 'تجارة إلكترونية', shopify: 'Shopify', uiux: 'تجربة المستخدم', growth: 'النمو',
-    viewProject: 'زيارة المشروع', caseStudy: 'تفاصيل المشروع',
-    aiTag: '04 / الذكاء الاصطناعي', aiTitle: 'ذكاء اصطناعي له قيمة حقيقية.',
-    aiIntro: 'أنظمة الذكاء الاصطناعي العملية تقلل التعقيد وتدعم الفرق وتحسن جودة العمل، وليست مجرد لوحة تحكم إضافية.',
-    creativeTag: '05 / الإنتاج الإبداعي', creativeTitle: 'هوية بصرية تليق بجودة عملك.',
-    creativeText: 'توجيه تصوير المنتجات والمحتوى المرئي والسرد الرقمي لربط هوية العلامة التجارية بتجربة العميل.',
-    processTag: '06 / منهجية العمل', processTitle: 'اكتشف. صمم. ابنِ. طوّر.',
-    processIntro: 'منهجية واضحة تربط كل خطوة بالنتيجة المطلوبة.',
-    whyTag: '07 / لماذا العمل معاً؟', whyTitle: 'تفكير واضح وتنفيذ متقن.',
-    whyText: 'ستعمل مع شريك تقني يربط هدف العمل وتجربة العميل والتقنية المستخدمة لتحقيقهما.',
-    whyPoints: ['نقطة تواصل واحدة من الفكرة للإطلاق', 'مزيج عملي من التصميم والهندسة', 'نطاق عمل وتواصل واضحان', 'حلول قابلة للصيانة والتطوير'],
-    faqTag: '08 / أسئلة شائعة', faqTitle: 'إجابات سريعة على أسئلة مهمة.',
-    faqs: [
-      ['ما أنواع المشاريع التي تعمل عليها؟', 'المواقع وإعادة التصميم والمتاجر الإلكترونية ومساعدو الذكاء الاصطناعي وأتمتة العمليات والمنتجات الرقمية.'],
-      ['هل يمكنك العمل على موقع موجود بالفعل؟', 'نعم، يمكنني مراجعة التجربة الحالية وتحديد أهم نقاط التحسين ووضع خطة تطوير أو إعادة تصميم.'],
-      ['هل تعمل مع شركات خارج مصر؟', 'نعم، مقرّي في القاهرة وأعمل عن بُعد مع عملاء وفرق حول العالم.'],
-      ['كيف نبدأ؟', 'أرسل وصفاً مختصراً للمشروع عبر نموذج التواصل أو واتساب وسأرد عليك بالخطوة التالية المناسبة.'],
-    ],
-    contactTag: '09 / الخطوة التالية', contactTitle: 'لديك تحدٍ يستحق الحل؟',
-    contactText: 'أخبرني بما تريد بناءه أو تطويره أو تحسينه، ولنحوّل الفكرة إلى خطوة عملية واضحة.',
-    footer: 'صُنع باهتمام · القاهرة، مصر',
-    categories: ['هندسة البرمجيات', 'الذكاء الاصطناعي والبيانات', 'أتمتة المبيعات', 'تجربة المستخدم و3D', 'التسويق والتجارة'],
-    serviceDetails: [
-      ['مواقع مخصصة وتطبيقات ويب وصفحات هبوط ومتاجر Shopify وWordPress وتجربة مستخدم وتكاملات وصيانة تقنية.', 'تجربة رقمية بطيئة أو غير واضحة أو صعبة التحديث أو منفصلة عن طريقة عمل النشاط.', 'موقع أو متجر متجاوب وسهل الوصول ببنية واضحة وتجهيز للنشر والصيانة.', 'يصبح الموقع مركز الرحلة: يعرض المحتوى ويستقبل الطلبات ويرتبط بالتحليلات والأتمتة.', 'We Wave Agency — مشروع موقع ومعرض أعمال فعلي.'],
-      ['مساعدو ذكاء اصطناعي ودعم العملاء وتأهيل العملاء المحتملين وتحليل المستندات وسير العمل المترابط.', 'تأخر الردود أو تكرار المهام أو صعوبة الوصول إلى المعلومات المفيدة.', 'مساعد أو سير عمل عملي بحدود واضحة ومعرفة مفيدة وإمكانية التحويل إلى موظف.', 'يرتبط الذكاء الاصطناعي بالموقع ونظام العملاء وقنوات التواصل بدلاً من أن يكون أداة منفصلة.', 'AI Sales Lab — استكشف تجربة الذكاء الاصطناعي الحالية.'],
-      ['استقبال العملاء المحتملين وتأهيلهم وإرشادهم وحجز المواعيد والمتابعة والتكامل مع واتساب أو CRM.', 'وصول العملاء المحتملين دون رد منظم أو سياق واضح أو خطوة تالية مناسبة.', 'رحلة منظمة تجمع احتياج العميل وتجيب عن الأسئلة الشائعة وتحول المحادثة إلى شخص عند الحاجة.', 'يربط الحملات ونماذج الموقع بالمتابعة حتى لا تضيع الفرص بين قنوات منفصلة.', 'AI Sales Lab — استكشف تجربة المساعد الحالية.'],
-      ['واجهات مميزة وتجارب منتجات وتصميم متجاوب وThree.js وتجارب تجارة تفاعلية.', 'صعوبة فهم المنتج أو التنقل في الموقع أو تذكر العلامة التجارية.', 'نظام واجهات مدروس بتفاعلات هادفة وعناصر سهلة الوصول وتجربة متجاوبة.', 'يمتد النظام البصري إلى الموقع وصفحات المنتجات وصفحات الحملات والمحتوى.', 'SWAY Maverick — تجربة تجارة إلكترونية ذات طابع بصري.'],
-      ['استراتيجية المحتوى وإدارة السوشيال ميديا وتصوير المنتجات والفيديو القصير وإعلانات Meta وGoogle والتحليلات وتحسين التحويل.', 'فجوة بين جودة العرض وطريقة تقديمه واكتشافه ومتابعة المهتمين به عبر الإنترنت.', 'خطة نمو مترابطة للمحتوى والإنتاج الإبداعي والحملات ورحلة العميل ومراجعة الأداء.', 'يجذب التسويق الجمهور المناسب، ثم تساعد تجربة الموقع والأتمتة على تحويل الاهتمام ومتابعته.', 'LARO Cosmetics — تجربة تجارة إلكترونية تركز على المنتج.'],
-    ],
-    assistant: 'اسأل مساعد أحمد',
-    languages: 'English',
-  },
-} as const;
+const copy = portfolioCopy;;
 
 const serviceReferences = [
   { label: 'We Wave Agency', href: '/work/we-wave-agency' },
@@ -227,17 +120,17 @@ export default function RedesignSite() {
 
         <section className="bg-[#0b0d12] px-5 py-20 text-white sm:px-8 sm:py-28 lg:px-12" aria-labelledby="ecosystem-title">
           <div className="mx-auto max-w-[1240px]">
-            <p className="mb-6 text-[10px] font-semibold uppercase tracking-[.2em] text-[#56e5ff]">{ar ? 'منظومة مترابطة · 01—07' : 'ONE CONNECTED SYSTEM · 01—07'}</p>
+            <p className="mb-6 text-[10px] font-semibold uppercase tracking-[.2em] text-[#56e5ff]">{t.ecosystemTag}</p>
             <div className="grid gap-8 lg:grid-cols-[.8fr_1.2fr] lg:items-end">
-              <h2 id="ecosystem-title" className="max-w-xl text-4xl font-semibold leading-[1.02] tracking-[-.06em] sm:text-6xl">{ar ? 'كل ما يحتاجه عملك. شريك رقمي واحد.' : 'Everything Your Business Needs. One Digital Partner.'}</h2>
-              <p className="max-w-xl text-sm leading-7 text-white/55">{ar ? 'الخدمات تعمل معاً كرحلة واحدة: من تقديم المنتج بصرياً إلى جذب العملاء ومساعدتهم على اتخاذ القرار وتحسين التحويل.' : 'The services work as one journey: present the product clearly, attract the right people, help them decide, and improve the path to conversion.'}</p>
+              <h2 id="ecosystem-title" className="max-w-xl text-4xl font-semibold leading-[1.02] tracking-[-.06em] sm:text-6xl">{t.ecosystemTitle}</h2>
+              <p className="max-w-xl text-sm leading-7 text-white/55">{t.ecosystemText}</p>
             </div>
             <div className="mt-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-              {(ar ? ['الموقع الإلكتروني','تصوير المنتجات','صناعة المحتوى','إدارة السوشيال ميديا','الإعلانات المدفوعة','مساعد المبيعات بالذكاء الاصطناعي','تحسين التحويل'] : ['Website','Product Photography','Content Creation','Social Media','Media Buying','AI Sales Assistant','Conversion Optimization']).map((step, index) => <div key={step} className="group relative flex min-h-[116px] flex-col justify-between overflow-hidden rounded-2xl border border-white/10 bg-white/[.035] p-5 transition hover:border-[#56e5ff]/50 hover:bg-white/[.07]">
+              {t.ecosystemSteps.map((step, index) => <div key={step} className="group relative flex min-h-[116px] flex-col justify-between overflow-hidden rounded-2xl border border-white/10 bg-white/[.035] p-5 transition hover:border-[#56e5ff]/50 hover:bg-white/[.07]">
                 <span className="text-[10px] text-[#56e5ff]">0{index + 1}</span><strong className="text-sm font-medium">{step}</strong><span className="absolute bottom-5 end-5 text-lg text-white/20 transition group-hover:text-[#56e5ff]">{index === 6 ? '↗' : '→'}</span>
               </div>)}
             </div>
-            <p className="mt-7 text-[10px] uppercase tracking-[.16em] text-white/35">{ar ? 'استراتيجية ← تجربة ← محتوى ← جذب ← متابعة ← تحسين' : 'STRATEGY  →  EXPERIENCE  →  CONTENT  →  ACQUISITION  →  FOLLOW-UP  →  OPTIMIZATION'}</p>
+            <p className="mt-7 text-[10px] uppercase tracking-[.16em] text-white/35">{t.ecosystemSummary}</p>
           </div>
         </section>
 
@@ -257,8 +150,8 @@ export default function RedesignSite() {
 
         <section className="bg-[#e7e4da] py-24 sm:py-32" aria-labelledby="growth-title">
           <div className="mx-auto grid max-w-[1240px] gap-12 px-5 sm:px-8 lg:grid-cols-[.85fr_1.15fr] lg:px-12">
-            <div><p className="mb-7 text-[10px] font-semibold uppercase tracking-[.2em] text-[#828579]">{ar ? 'التسويق والنمو' : 'MARKETING & GROWTH'}</p><h2 id="growth-title" className="max-w-lg text-5xl font-semibold leading-[1.02] tracking-[-.065em] sm:text-6xl">{ar ? 'اجذب العملاء المناسبين. ثم حسّن كل خطوة.' : 'Reach the right people. Improve every next step.'}</h2><p className="mt-6 max-w-lg text-sm leading-7 text-[#777970]">{ar ? 'من تخطيط المحتوى وإدارة صفحات التواصل إلى إعلانات Meta وGoogle وتحليل الأداء وتحسين التحويل — ترتبط القرارات التسويقية بتجربة الموقع والمتجر.' : 'From content planning and social channel management to Meta and Google campaigns, performance analysis and conversion optimization — marketing decisions stay connected to the website and store experience.'}</p></div>
-            <div className="grid gap-0 border-y border-black/10 sm:grid-cols-2">{(ar ? [['إدارة السوشيال ميديا','استراتيجية، تقويم محتوى، نشر، تفاعل وتقارير.'],['الإعلانات المدفوعة','إدارة حملات Meta وGoogle واستهداف الجمهور.'],['الإنتاج الإبداعي','تصوير منتجات، فيديوهات قصيرة وتصميم إعلانات.'],['تحسين الأداء','تحليل رحلة العميل والصفحات ونقاط التحويل.']] : [['Social Media Management','Strategy, content calendars, publishing, community and reporting.'],['Media Buying','Meta and Google campaign management and audience targeting.'],['Creative Production','Product photography, short-form video and ad creatives.'],['Performance Optimization','Review the customer journey, landing pages and conversion points.']]).map(([title, description], index) => <article key={title} className="border-b border-black/10 py-7 sm:px-6 sm:odd:border-e sm:even:border-e-0"><span className="text-[10px] text-[#7c9064]">0{index + 1}</span><h3 className="mt-4 text-lg font-semibold">{title}</h3><p className="mt-3 text-xs leading-6 text-[#777970]">{description}</p></article>)}</div>
+            <div><p className="mb-7 text-[10px] font-semibold uppercase tracking-[.2em] text-[#828579]">{t.growthTag}</p><h2 id="growth-title" className="max-w-lg text-5xl font-semibold leading-[1.02] tracking-[-.065em] sm:text-6xl">{t.growthTitle}</h2><p className="mt-6 max-w-lg text-sm leading-7 text-[#777970]">{t.growthText}</p></div>
+            <div className="grid gap-0 border-y border-black/10 sm:grid-cols-2">{t.growthServices.map(([title, description], index) => <article key={title} className="border-b border-black/10 py-7 sm:px-6 sm:odd:border-e sm:even:border-e-0"><span className="text-[10px] text-[#7c9064]">0{index + 1}</span><h3 className="mt-4 text-lg font-semibold">{title}</h3><p className="mt-3 text-xs leading-6 text-[#777970]">{description}</p></article>)}</div>
           </div>
         </section>
 
@@ -270,7 +163,7 @@ export default function RedesignSite() {
 
         <section className="bg-[#e7e4da] py-24 sm:py-32"><div className="mx-auto grid max-w-[1240px] gap-12 px-5 sm:px-8 lg:grid-cols-[.8fr_1.2fr] lg:px-12"><div><p className="mb-7 text-[10px] font-semibold uppercase tracking-[.2em] text-[#828579]">{t.faqTag}</p><h2 className="max-w-md text-5xl font-semibold leading-[1.02] tracking-[-.065em] sm:text-6xl">{t.faqTitle}</h2></div><div className="divide-y divide-black/10 border-y border-black/10">{t.faqs.map(([question, answer]) => <details key={question} className="group py-5"><summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-medium">{question}<ChevronDown size={17} className="shrink-0 transition group-open:rotate-180" /></summary><p className="max-w-2xl pt-4 text-xs leading-7 text-[#777970]">{answer}</p></details>)}</div></div></section>
 
-        <section id="contact" className="bg-[#171a19] py-24 text-white sm:py-32"><div className="mx-auto grid max-w-[1240px] gap-12 px-5 sm:px-8 lg:grid-cols-[1fr_.9fr] lg:items-end lg:px-12"><div><p className="mb-7 text-[10px] font-semibold uppercase tracking-[.2em] text-white/40">{t.contactTag}</p><h2 className="max-w-2xl text-5xl font-semibold leading-[.98] tracking-[-.07em] sm:text-7xl">{t.contactTitle}</h2><p className="mt-7 max-w-lg text-sm leading-7 text-white/60">{t.contactText}</p><a href={site.whatsapp} target="_blank" rel="noopener noreferrer" className="mt-8 inline-flex items-center gap-2 text-sm text-[#c4d39e] hover:text-white"><MessageCircle size={16} /> WhatsApp <ArrowUpRight size={15} /></a></div><div className="rounded-[1.5rem] bg-[#f4f1e9] p-6 text-[#171a19] sm:p-8"><ContactForm defaultService={t.categories[activeService]} serviceOptions={t.categories} serviceLabel={ar ? 'الخدمة المطلوبة' : 'Service of interest'} /></div></div></section>
+        <section id="contact" className="bg-[#171a19] py-24 text-white sm:py-32"><div className="mx-auto grid max-w-[1240px] gap-12 px-5 sm:px-8 lg:grid-cols-[1fr_.9fr] lg:items-end lg:px-12"><div><p className="mb-7 text-[10px] font-semibold uppercase tracking-[.2em] text-white/40">{t.contactTag}</p><h2 className="max-w-2xl text-5xl font-semibold leading-[.98] tracking-[-.07em] sm:text-7xl">{t.contactTitle}</h2><p className="mt-7 max-w-lg text-sm leading-7 text-white/60">{t.contactText}</p><a href={site.whatsapp} target="_blank" rel="noopener noreferrer" className="mt-8 inline-flex items-center gap-2 text-sm text-[#c4d39e] hover:text-white"><MessageCircle size={16} /> WhatsApp <ArrowUpRight size={15} /></a></div><div className="rounded-[1.5rem] bg-[#f4f1e9] p-6 text-[#171a19] sm:p-8"><ContactForm defaultService={t.categories[activeService]} serviceOptions={t.categories} serviceLabel={t.contactForm.serviceLabel} labels={t.contactForm} /></div></div></section>
 
         <footer className="bg-[#111412] py-8 text-white"><div className="mx-auto flex max-w-[1240px] flex-col gap-4 px-5 text-[9px] uppercase tracking-[.16em] text-white/40 sm:flex-row sm:items-center sm:justify-between sm:px-8 lg:px-12"><a href="#top" className="text-base font-semibold tracking-[-.04em] text-white">AHMED MOHY ✳</a><span>© {new Date().getFullYear()} {site.shortName}. ALL RIGHTS RESERVED.</span><span>{t.footer}</span></div></footer>
       </div>
