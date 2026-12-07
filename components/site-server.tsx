@@ -4,6 +4,8 @@ import { WorkSection } from './work-section';
 import { ContactForm } from './contact-form';
 import { BilingualSite } from './bilingual-site';
 import { ConversionAnalytics } from './conversion-analytics';
+import { PortfolioChatbot } from './portfolio-chatbot';
+import { PortfolioEnhancements } from './portfolio/portfolio-enhancements';
 import { aiProjects, process, services } from '@/data/projects';
 import { site } from '@/lib/site';
 
@@ -28,7 +30,7 @@ export default function SiteServer() {
         <div className="wave-hero-orb wave-orb-one" aria-hidden="true" />
         <div className="wave-hero-orb wave-orb-two" aria-hidden="true" />
         <div className="container relative z-10 flex min-h-[820px] flex-col justify-between pb-8 pt-32 lg:min-h-[900px]">
-          <div className="wave-hero-topline"><span><i className="status-dot" /> INDEPENDENT DIGITAL PRACTICE</span><span>CAIRO, EGYPT · AVAILABLE WORLDWIDE</span></div>
+          <div className="wave-hero-topline"><span><i className="status-dot" /> AVAILABLE FOR FREELANCE & CONTRACT PROJECTS</span><span>CAIRO, EGYPT · WORKING WORLDWIDE</span></div>
           <div className="wave-hero-main grid items-end gap-10 lg:grid-cols-[1.3fr_.7fr]">
             <div className="wave-hero-copy">
               <div className="wave-kicker">SOFTWARE · AI · DIGITAL EXPERIENCES</div>
@@ -59,6 +61,8 @@ export default function SiteServer() {
           <div className="wave-hero-bottom"><span>SCROLL TO EXPLORE</span><span>01 — 05</span><span>CREATIVE THINKING. TECHNICAL EXECUTION.</span></div>
         </div>
       </section>
+
+      <PortfolioEnhancements />
 
       <div className="wave-marquee" aria-label="Services"><div className="wave-marquee-track"><span>WEB DEVELOPMENT ✳ AI SYSTEMS ✳ DIGITAL COMMERCE ✳ CREATIVE TECHNOLOGY ✳ 3D EXPERIENCES ✳ </span><span>WEB DEVELOPMENT ✳ AI SYSTEMS ✳ DIGITAL COMMERCE ✳ CREATIVE TECHNOLOGY ✳ 3D EXPERIENCES ✳ </span></div></div>
 
@@ -108,6 +112,7 @@ export default function SiteServer() {
       </section>
 
       <footer className="wave-footer"><div className="container flex flex-col gap-5 py-8 sm:flex-row sm:items-center sm:justify-between"><a href="#top" className="display wave-footer-brand">AHMED MOHY<span>✳</span></a><span>© {new Date().getFullYear()} {site.shortName}. ALL RIGHTS RESERVED.</span><span>BUILT WITH INTENTION · CAIRO, EGYPT</span></div></footer>
+      <PortfolioChatbot />
     </main>
   );
 }
