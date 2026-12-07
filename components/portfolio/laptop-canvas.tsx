@@ -32,16 +32,18 @@ function LaptopScene({ progress, locale, staticMode }: { progress: MutableRefObj
   const chip = useRef<THREE.Mesh>(null!);
   const signal = useRef<THREE.Group>(null!);
   const keyboard = useRef<THREE.Group>(null!);
+  const screenGlow = useRef<THREE.Mesh>(null!);
 
   useFrame(({ camera, clock }) => {
     const p = progress.current.value;
     if (staticMode) {
-      if (lid.current) lid.current.rotation.x = THREE.MathUtils.lerp(-Math.PI / 2, -0.12, THREE.MathUtils.clamp((p - .12) / .28, 0, 1));
+      if (lid.current) lid.current.rotation.x = THREE.MathUtils.lerp(-Math.PI / 2, .35, THREE.MathUtils.clamp((p - .12) / .28, 0, 1));
       camera.position.set(0, 2.15, 7.2);
       camera.lookAt(0, .36, 0);
       return;
     }
-    if (lid.current) lid.current.rotation.x = THREE.MathUtils.lerp(lid.current.rotation.x, THREE.MathUtils.lerp(-Math.PI / 2, -0.12, THREE.MathUtils.clamp((p - .12) / .28, 0, 1)), .12);
+    if (lid.current) lid.current.rotation.x = THREE.MathUtils.lerp(lid.current.rotation.x, THREE.MathUtils.lerp(-Math.PI / 2, .35, THREE.MathUtils.clamp((p - .12) / .28, 0, 1)), .12);
+    if (screenGlow.current) (screenGlow.current.material as THREE.MeshStandardMaterial).emissiveIntensity = .04 + THREE.MathUtils.clamp((p - .15) / .2, 0, 1) * 1.15;
     if (chip.current) {
       const reveal = THREE.MathUtils.clamp((p - .55) / .2, 0, 1);
       chip.current.scale.setScalar(.001 + reveal * .999);
@@ -52,7 +54,8 @@ function LaptopScene({ progress, locale, staticMode }: { progress: MutableRefObj
       const reveal = THREE.MathUtils.clamp((p - .43) / .18, 0, 1);
       signal.current.scale.setScalar(.001 + reveal * .999);
       signal.current.children.forEach((child, index) => {
-        child.position.y = .14 + Math.sin(clock.elapsedTime * 2.5 + index) * .025;
+        child.visible = p > .43 + index * .018;
+      child.position.y = .14 + Math.sin(clock.elapsedTime * 2.5 + index) * .025;
       });
     }
     if (keyboard.current) {
@@ -112,7 +115,7 @@ function LaptopScene({ progress, locale, staticMode }: { progress: MutableRefObj
             <boxGeometry args={[4.05, 2.5, .12]} />
             <meshStandardMaterial color="#263444" metalness={.82} roughness={.25} />
           </mesh>
-          <mesh position={[0, 1.22, .067]}>
+          <mesh ref={screenGlow} position={[0, 1.22, .067]}>
             <planeGeometry args={[3.82, 2.28]} />
             <meshStandardMaterial color="#07121d" emissive="#0b2635" emissiveIntensity={.8} roughness={.3} />
           </mesh>
