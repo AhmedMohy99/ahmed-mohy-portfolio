@@ -1,5 +1,5 @@
-import SiteServer from './site-server';
+import RedesignSite from './portfolio/redesign-site';
 
 export default function Site() {
-  return <SiteServer />;
+  return <RedesignSite />;
 }
