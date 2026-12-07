@@ -25,7 +25,7 @@ function ScreenContent({ locale }: { locale: Locale }) {
   );
 }
 
-function LaptopScene({ progress, locale }: { progress: React.MutableRefObject<{ value: number }>; locale: Locale }) {
+function LaptopScene({ progress, locale, staticMode }: { progress: React.MutableRefObject<{ value: number }>; locale: Locale; staticMode: boolean }) {
   const lid = useRef<THREE.Group>(null!);
   const chip = useRef<THREE.Mesh>(null!);
   const signal = useRef<THREE.Group>(null!);
@@ -33,6 +33,12 @@ function LaptopScene({ progress, locale }: { progress: React.MutableRefObject<{ 
 
   useFrame(({ camera, clock }) => {
     const p = progress.current.value;
+    if (staticMode) {
+      if (lid.current) lid.current.rotation.x = THREE.MathUtils.lerp(-Math.PI / 2, -0.12, THREE.MathUtils.clamp((p - .12) / .28, 0, 1));
+      camera.position.set(0, 2.15, 7.2);
+      camera.lookAt(0, .36, 0);
+      return;
+    }
     if (lid.current) lid.current.rotation.x = THREE.MathUtils.lerp(lid.current.rotation.x, THREE.MathUtils.lerp(-Math.PI / 2, -0.12, THREE.MathUtils.clamp((p - .12) / .28, 0, 1)), .12);
     if (chip.current) {
       const reveal = THREE.MathUtils.clamp((p - .55) / .2, 0, 1);
@@ -117,13 +123,11 @@ function LaptopScene({ progress, locale }: { progress: React.MutableRefObject<{ 
           </Html>
         </group>
       </group>
-      <Sparkles count={64} scale={[8, 5, 6]} size={2} speed={.22} color="#56e5ff" opacity={.42} />
-      <Sparkles count={28} scale={[5, 3, 5]} size={2.4} speed={.12} color="#8b5cf6" opacity={.28} />
     </>
   );
 }
 
 
-export function LaptopCanvas({ progress, locale }: { progress: React.MutableRefObject<{ value: number }>; locale: 'en' | 'ar' }) {
-  return <Canvas camera={{ position: [0, 2.15, 7.2], fov: 37 }} dpr={[1, 1.6]} gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}><LaptopScene progress={progress} locale={locale} /></Canvas>;
+export function LaptopCanvas({ progress, locale, staticMode }: { progress: React.MutableRefObject<{ value: number }>; locale: 'en' | 'ar'; staticMode: boolean }) {
+  return <Canvas camera={{ position: [0, 2.15, 7.2], fov: 37 }} dpr={[1, 1.6]} gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}><LaptopScene progress={progress} locale={locale} staticMode={staticMode} />{!staticMode && <><Sparkles count={64} scale={[8, 5, 6]} size={2} speed={.22} color="#56e5ff" opacity={.42} /><Sparkles count={28} scale={[5, 3, 5]} size={2.4} speed={.12} color="#8b5cf6" opacity={.28} /></>}</Canvas>;
 }
