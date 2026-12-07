@@ -33,7 +33,7 @@ export function PortfolioEnhancements() {
   return (
     <>
       <section className="portfolio-metrics" aria-label={ar ? 'نظرة سريعة' : 'Portfolio at a glance'}>
-        <div className="container grid gap-4 py-8 sm:grid-cols-3 md:py-10">
+        <div className="container grid gap-4 py-8 sm:grid-cols-4 md:py-10">
           <div className="portfolio-local-time">
             <span className="portfolio-live-dot" />
             <div>
