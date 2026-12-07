@@ -30,7 +30,7 @@ export default function SiteServer() {
         <div className="wave-hero-orb wave-orb-one" aria-hidden="true" />
         <div className="wave-hero-orb wave-orb-two" aria-hidden="true" />
         <div className="container relative z-10 flex min-h-[820px] flex-col justify-between pb-8 pt-32 lg:min-h-[900px]">
-          <div className="wave-hero-topline"><span><i className="status-dot" /> INDEPENDENT DIGITAL PRACTICE</span><span>CAIRO, EGYPT · AVAILABLE WORLDWIDE</span></div>
+          <div className="wave-hero-topline"><span><i className="status-dot" /> AVAILABLE FOR FREELANCE & CONTRACT PROJECTS</span><span>CAIRO, EGYPT · WORKING WORLDWIDE</span></div>
           <div className="wave-hero-main grid items-end gap-10 lg:grid-cols-[1.3fr_.7fr]">
             <div className="wave-hero-copy">
               <div className="wave-kicker">SOFTWARE · AI · DIGITAL EXPERIENCES</div>
