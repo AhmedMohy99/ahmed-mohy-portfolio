@@ -4,13 +4,12 @@ import { useEffect, useMemo, useState } from 'react';
 import Image from 'next/image';
 import {
   ArrowDown, ArrowRight, ArrowUpRight, Bot, Check, ChevronDown, Code2,
-  Globe2, Layers3, MessageCircle, Palette, Search, Send, ShoppingBag,
-  Sparkles, Workflow, X,
+  Globe2, Layers3, MessageCircle, Palette, Search, Send, Sparkles, Workflow, X,
 } from 'lucide-react';
 import { CinematicLaptop } from './cinematic-laptop';
 import { ContactForm } from '@/components/contact-form';
 import { PortfolioChatbot } from '@/components/portfolio-chatbot';
-import { projects, services, process, aiProjects } from '@/data/projects';
+import { projects, process } from '@/data/projects';
 import { site } from '@/lib/site';
 import { useLocale } from '@/locales/use-locale';
 import { portfolioCopy } from '@/locales/portfolio-copy';
@@ -22,10 +21,10 @@ const copy = portfolioCopy;;
 
 const serviceReferences = [
   { label: 'We Wave Agency', href: '/work/we-wave-agency' },
-  { label: 'AI Sales Lab', href: '/expertise' },
-  { label: 'AI Sales Lab', href: '/expertise' },
-  { label: 'SWAY Maverick', href: '/work/sway-maverick' },
   { label: 'LARO Cosmetics', href: '/work/laro-cosmetics' },
+  { label: 'We Wave Agency', href: '/work/we-wave-agency' },
+  { label: 'LARO Cosmetics', href: '/work/laro-cosmetics' },
+  { label: 'AI Sales Lab', href: '/expertise' },
 ];
 
 const categoryLabels: Record<Category, { en: string; ar: string }> = {
@@ -76,7 +75,7 @@ export default function RedesignSite() {
   ), [activeCategory, query]);
 
   const navIds = ['cinematic-hero', 'about', 'services', 'work', 'process', 'contact'];
-  const icons = [Code2, Bot, Workflow, Layers3, Palette];
+  const icons = [Code2, Palette, Workflow, Layers3, Bot];
 
   return (
     <main id="top" dir={ar ? 'rtl' : 'ltr'} className="min-h-screen overflow-x-clip bg-[#f4f1e9] text-[#171a19] selection:bg-[#c6d9a4] selection:text-[#171a19]">
@@ -113,8 +112,8 @@ export default function RedesignSite() {
         <section id="services" className="bg-[#e7e4da] py-24 sm:py-32">
           <div className="mx-auto max-w-[1240px] px-5 sm:px-8 lg:px-12">
             <p className="mb-7 text-[10px] font-semibold uppercase tracking-[.2em] text-[#828579]">{t.serviceTag}</p>
-            <div className="grid gap-8 lg:grid-cols-[.9fr_1.1fr]"><div><h2 className="max-w-xl text-5xl font-semibold leading-[1.02] tracking-[-.065em] sm:text-6xl">{t.serviceTitle}</h2><p className="mt-6 max-w-md text-sm leading-7 text-[#777970]">{t.serviceIntro}</p><div className="mt-10 flex flex-col border-t border-black/10">{services.slice(0, 5).map((service, i) => { const Icon = icons[i]; return <button key={service.id} onClick={() => setActiveService(i)} className={`group flex items-center gap-4 border-b border-black/10 py-5 text-start transition ${activeService === i ? 'text-[#171a19]' : 'text-[#85877e] hover:text-[#171a19]'}`} aria-pressed={activeService === i}><span className="text-[10px]">{service.number}</span><Icon size={18} strokeWidth={1.5} /><span className="flex-1 text-sm font-medium">{ar ? t.categories[i] : service.title}</span><ArrowUpRight size={16} className={activeService === i ? 'text-[#82956c]' : 'opacity-40'} /></button>; })}</div></div>
-              <article className="flex min-h-[470px] flex-col justify-between rounded-[2rem] bg-[#171a19] p-7 text-white sm:p-10"><div><div className="flex items-center justify-between text-[10px] uppercase tracking-[.18em] text-white/40"><span>{services[activeService].number} / 05</span><span>AHMED MOHY ✳</span></div><h3 className="mt-14 max-w-lg text-4xl font-semibold leading-tight tracking-[-.055em] sm:text-5xl">{ar ? t.categories[activeService] : services[activeService].title}</h3><p className="mt-5 max-w-xl text-sm leading-7 text-white/60">{t.serviceDetails[activeService][0]}</p><div className="mt-10 grid gap-7 border-t border-white/10 pt-7 sm:grid-cols-2"><div><span className="text-[9px] uppercase tracking-[.18em] text-[#c4d39e]">{t.solve}</span><p className="mt-3 text-sm leading-6 text-white/65">{t.serviceDetails[activeService][1]}</p></div><div><span className="text-[9px] uppercase tracking-[.18em] text-[#c4d39e]">{t.receive}</span><p className="mt-3 text-sm leading-6 text-white/65">{t.serviceDetails[activeService][2]}</p></div></div><div className="mt-7 grid gap-6 border-t border-white/10 pt-6 sm:grid-cols-2"><div><span className="text-[9px] uppercase tracking-[.18em] text-[#56e5ff]">{t.connectLabel}</span><p className="mt-3 text-xs leading-6 text-white/60">{t.serviceDetails[activeService][3]}</p></div><div><span className="text-[9px] uppercase tracking-[.18em] text-[#56e5ff]">{t.projectLabel}</span><a href={serviceReferences[activeService].href} className="mt-3 inline-flex items-center gap-2 text-sm text-white hover:text-[#56e5ff]">{serviceReferences[activeService].label}<ArrowUpRight size={14} /></a><p className="mt-2 text-xs leading-6 text-white/55">{t.serviceDetails[activeService][4]}</p></div></div></div><div className="mt-8 flex flex-wrap gap-3"><a href="#contact" className="inline-flex min-h-12 items-center gap-2 rounded-full bg-[#56e5ff] px-5 text-xs font-semibold text-[#0b0d12] transition hover:bg-white">{t.inquire}<ArrowUpRight size={15} /></a><a href={site.whatsapp} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 items-center gap-2 rounded-full border border-white/20 px-5 text-xs font-semibold text-white transition hover:bg-white/10">WhatsApp<ArrowUpRight size={15} /></a></div></article>
+            <div className="grid gap-8 lg:grid-cols-[.9fr_1.1fr]"><div><h2 className="max-w-xl text-5xl font-semibold leading-[1.02] tracking-[-.065em] sm:text-6xl">{t.serviceTitle}</h2><p className="mt-6 max-w-md text-sm leading-7 text-[#777970]">{t.serviceIntro}</p><div className="mt-10 flex flex-col border-t border-black/10">{t.categories.map((serviceTitle, i) => { const Icon = icons[i]; return <button key={serviceTitle} onClick={() => setActiveService(i)} className={`group flex items-center gap-4 border-b border-black/10 py-5 text-start transition ${activeService === i ? 'text-[#171a19]' : 'text-[#85877e] hover:text-[#171a19]'}`} aria-pressed={activeService === i}><span className="text-[10px]">0{i + 1}</span><Icon size={18} strokeWidth={1.5} /><span className="flex-1 text-sm font-medium">{serviceTitle}</span><ArrowUpRight size={16} className={activeService === i ? 'text-[#82956c]' : 'opacity-40'} /></button>; })}</div></div>
+              <article className="flex min-h-[470px] flex-col justify-between rounded-[2rem] bg-[#171a19] p-7 text-white sm:p-10"><div><div className="flex items-center justify-between text-[10px] uppercase tracking-[.18em] text-white/40"><span>0{activeService + 1} / 05</span><span>AHMED MOHY ✳</span></div><h3 className="mt-14 max-w-lg text-4xl font-semibold leading-tight tracking-[-.055em] sm:text-5xl">{t.categories[activeService]}</h3><p className="mt-5 max-w-xl text-sm leading-7 text-white/60">{t.serviceDetails[activeService][0]}</p><div className="mt-10 grid gap-7 border-t border-white/10 pt-7 sm:grid-cols-2"><div><span className="text-[9px] uppercase tracking-[.18em] text-[#c4d39e]">{t.solve}</span><p className="mt-3 text-sm leading-6 text-white/65">{t.serviceDetails[activeService][1]}</p></div><div><span className="text-[9px] uppercase tracking-[.18em] text-[#c4d39e]">{t.receive}</span><p className="mt-3 text-sm leading-6 text-white/65">{t.serviceDetails[activeService][2]}</p></div></div><div className="mt-7 grid gap-6 border-t border-white/10 pt-6 sm:grid-cols-2"><div><span className="text-[9px] uppercase tracking-[.18em] text-[#56e5ff]">{t.connectLabel}</span><p className="mt-3 text-xs leading-6 text-white/60">{t.serviceDetails[activeService][3]}</p></div><div><span className="text-[9px] uppercase tracking-[.18em] text-[#56e5ff]">{t.projectLabel}</span><a href={serviceReferences[activeService].href} className="mt-3 inline-flex items-center gap-2 text-sm text-white hover:text-[#56e5ff]">{serviceReferences[activeService].label}<ArrowUpRight size={14} /></a><p className="mt-2 text-xs leading-6 text-white/55">{t.serviceDetails[activeService][4]}</p></div></div></div><div className="mt-8 flex flex-wrap gap-3"><a href="#contact" className="inline-flex min-h-12 items-center gap-2 rounded-full bg-[#56e5ff] px-5 text-xs font-semibold text-[#0b0d12] transition hover:bg-white">{t.inquire}<ArrowUpRight size={15} /></a><a href={site.whatsapp} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 items-center gap-2 rounded-full border border-white/20 px-5 text-xs font-semibold text-white transition hover:bg-white/10">WhatsApp<ArrowUpRight size={15} /></a></div></article>
             </div>
           </div>
         </section>
