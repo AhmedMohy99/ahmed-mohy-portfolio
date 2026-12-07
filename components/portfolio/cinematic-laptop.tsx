@@ -81,6 +81,7 @@ export function CinematicLaptop({ locale }: { locale: Locale }) {
           <div key={world.en} ref={(node) => { worldCards.current[index] = node; }} className={'cinematic-world cinematic-world-' + (index + 1)}>
             <span>{world.icon}</span>
             <div><strong>{ar ? world.ar : world.en}</strong><small>{ar ? world.detailAr : world.detailEn}</small></div>
+            <div className="cinematic-world-preview" aria-hidden="true"><i /><i /><i /></div>
           </div>
         ))}
       </div>
