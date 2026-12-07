@@ -71,7 +71,7 @@ export default function RedesignSite() {
   }, []);
   const visibleProjects = useMemo(() => projects.filter((project) =>
     matchesCategory(project.category, activeCategory) &&
-    (!query.trim() || `${project.name} ${project.description} ${project.tag}`.toLowerCase().includes(query.toLowerCase())),
+    (!query.trim() || `${project.name} ${project.description} ${project.tag} ${translateProjectContent(project.name)} ${translateProjectContent(project.description)} ${translateProjectContent(project.tag)}`.toLowerCase().includes(query.toLowerCase())),
   ), [activeCategory, query]);
 
   const navIds = ['cinematic-hero', 'about', 'services', 'work', 'process', 'contact'];
@@ -85,7 +85,7 @@ export default function RedesignSite() {
         <nav aria-label="Main navigation" className="flex flex-col items-center gap-7">
           {navIds.map((id, i) => <a key={id} href={`#${id}`} title={t.nav[i]} aria-current={activeNav === id ? 'location' : undefined} className={`group relative grid h-10 w-10 place-items-center rounded-full transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8b9b70] ${activeNav === id ? 'bg-[#171a19] text-white' : 'text-[#777970] hover:bg-[#171a19] hover:text-white'}`}><span className="text-[10px] font-semibold tracking-widest">0{i + 1}</span><span className="pointer-events-none absolute start-12 whitespace-nowrap rounded-full bg-[#171a19] px-3 py-2 text-xs text-white opacity-0 shadow-lg transition group-hover:opacity-100">{t.nav[i]}</span></a>)}
         </nav>
-        <button onClick={switchLanguage} className="rounded-full border border-black/15 px-3 py-2 text-[10px] font-semibold tracking-wide hover:bg-white" aria-label="Switch language">{ar ? 'EN' : 'عربي'}</button>
+        <button onClick={switchLanguage} className="min-h-11 rounded-full border border-black/15 px-3 py-2 text-[10px] font-semibold tracking-wide hover:bg-white" aria-label="Switch language">{ar ? 'EN' : 'عربي'}</button>
       </aside>
 
       <header className="fixed inset-x-0 top-0 z-40 border-b border-black/5 bg-[#f4f1e9]/85 backdrop-blur-xl lg:start-[88px]">
@@ -94,7 +94,7 @@ export default function RedesignSite() {
           <div className="flex items-center gap-3">
             <span className="hidden items-center gap-2 text-[10px] font-medium uppercase tracking-[.16em] text-[#74766f] sm:inline-flex"><i className="h-1.5 w-1.5 rounded-full bg-[#7b9463]" />{t.available}</span>
             <a href="#contact" className="inline-flex min-h-10 items-center gap-2 rounded-full bg-[#171a19] px-4 text-xs font-medium text-white transition hover:bg-[#465044]">{t.contact}<ArrowUpRight size={14} /></a>
-            <button onClick={switchLanguage} className="rounded-full border border-black/15 px-3 py-2 text-[10px] font-semibold lg:hidden">{ar ? 'EN' : 'عربي'}</button>
+            <button onClick={switchLanguage} className="min-h-11 rounded-full border border-black/15 px-3 py-2 text-[10px] font-semibold lg:hidden">{ar ? 'EN' : 'عربي'}</button>
           </div>
         </div>
       </header>
@@ -126,7 +126,7 @@ export default function RedesignSite() {
               <p className="max-w-xl text-sm leading-7 text-white/55">{t.ecosystemText}</p>
             </div>
             <div className="mt-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-              {t.ecosystemSteps.map((step, index) => <div key={step} className="group relative flex min-h-[116px] flex-col justify-between overflow-hidden rounded-2xl border border-white/10 bg-white/[.035] p-5 transition hover:border-[#56e5ff]/50 hover:bg-white/[.07]">
+              {t.ecosystemSteps.map((step, index) => <div key={step} className="ecosystem-step group relative flex min-h-[116px] flex-col justify-between overflow-hidden rounded-2xl border border-white/10 bg-white/[.035] p-5 transition hover:border-[#56e5ff]/50 hover:bg-white/[.07]" style={{ animationDelay: (index * .08) + 's' }}>
                 <span className="text-[10px] text-[#56e5ff]">0{index + 1}</span><strong className="text-sm font-medium">{step}</strong><span className="absolute bottom-5 end-5 text-lg text-white/20 transition group-hover:text-[#56e5ff]">{index === 6 ? '↗' : '→'}</span>
               </div>)}
             </div>
