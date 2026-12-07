@@ -420,3 +420,47 @@ html[dir='rtl'] .portfolio-sidebar-location{writing-mode:vertical-rl}
 .portfolio-sidebar-link:focus-visible,.portfolio-mobile-link:focus-visible,.portfolio-mobile-language:focus-visible,.portfolio-language-button:focus-visible,.portfolio-sidebar-cta:focus-visible{outline:2px solid #e76f61;outline-offset:3px}
 .portfolio-compare-controls input:focus-visible{outline:2px solid #274c77;outline-offset:4px}
 @media(min-width:768px){.portfolio-sidebar{box-shadow:8px 0 30px rgba(24,33,47,.08)}}
+
+
+/* Cinematic portfolio experience */
+.cinematic-hero{height:100svh;min-height:680px;perspective:1200px;isolation:isolate}
+.cinematic-grid{position:absolute;inset:0;opacity:.16;background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);background-size:64px 64px;mask-image:linear-gradient(180deg,black,transparent 92%)}
+.cinematic-atmosphere{position:absolute;border-radius:50%;filter:blur(80px);pointer-events:none}
+.cinematic-atmosphere-one{width:42vw;height:42vw;right:-12vw;top:-18vw;background:rgba(86,229,255,.12)}
+.cinematic-atmosphere-two{width:36vw;height:36vw;left:-12vw;bottom:-22vw;background:rgba(139,92,246,.14)}
+.cinematic-copy{position:absolute;z-index:5;inset-inline-start:clamp(24px,8vw,120px);top:clamp(100px,17vh,170px);width:min(760px,70vw);pointer-events:none}
+.cinematic-eyebrow{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#56e5ff;margin:0 0 22px}
+.cinematic-copy h1{font-size:clamp(42px,6.5vw,94px);font-weight:650;letter-spacing:-.07em;line-height:.96;margin:0;max-width:900px}
+.cinematic-copy h1 em{font-style:normal;color:#b8c8d9}
+.cinematic-copy>p:not(.cinematic-eyebrow){max-width:570px;margin:24px 0 0;color:rgba(255,255,255,.64);font-size:clamp(13px,1.3vw,17px);line-height:1.8}
+.cinematic-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px;pointer-events:auto}
+.cinematic-actions a{display:inline-flex;align-items:center;gap:18px;min-height:46px;padding:0 18px;border-radius:999px;background:#56e5ff;color:#0b0d12;font-size:11px;font-weight:700;transition:transform .25s,background .25s}
+.cinematic-actions a+a{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);color:#fff}
+.cinematic-actions a:hover{transform:translateY(-3px);background:#fff}
+.cinematic-scene{position:absolute;inset:0;z-index:1}
+.cinematic-scene canvas{display:block;width:100%!important;height:100%!important}
+.cinematic-worlds{position:absolute;z-index:4;inset:0;pointer-events:none}
+.cinematic-world{position:absolute;display:flex;align-items:center;gap:12px;width:min(260px,28vw);padding:14px 16px;border:1px solid rgba(86,229,255,.25);border-radius:16px;background:rgba(13,22,33,.82);backdrop-filter:blur(16px);box-shadow:0 12px 45px rgba(0,0,0,.2);opacity:0;visibility:hidden}
+.cinematic-world>span{display:grid;place-items:center;width:36px;height:36px;flex:none;border-radius:11px;background:rgba(86,229,255,.12);color:#56e5ff;font-size:20px}
+.cinematic-world strong{display:block;font-size:12px;font-weight:650;color:#fff}
+.cinematic-world small{display:block;margin-top:4px;color:rgba(255,255,255,.55);font-size:9px;line-height:1.45}
+.cinematic-world-1{left:7%;top:60%}.cinematic-world-2{right:8%;top:53%}.cinematic-world-3{left:12%;top:78%}.cinematic-world-4{right:7%;top:76%}.cinematic-world-5{left:42%;top:86%}
+.cinematic-bottomline{position:absolute;z-index:6;inset-inline:clamp(24px,5vw,72px);bottom:22px;display:flex;justify-content:space-between;gap:20px;color:rgba(255,255,255,.4);font-size:9px;letter-spacing:.16em;text-transform:uppercase}
+.cinematic-bottomline b{color:#56e5ff;font-size:15px;margin-inline-start:8px}
+.laptop-screen-frame{width:500px;height:282px;overflow:hidden;border-radius:4px;background:linear-gradient(135deg,#08121d,#0d1e2b);color:#f5f8fb;font-family:Arial,sans-serif;padding:18px 22px;box-sizing:border-box;box-shadow:inset 0 0 35px rgba(86,229,255,.12)}
+.laptop-screen-copy{height:100%;display:flex;flex-direction:column;align-items:stretch;text-align:start}
+.laptop-screen-top{display:flex;justify-content:space-between;font-size:8px;letter-spacing:1.3px;color:#7f9aaa}
+.laptop-screen-live{color:#56e5ff}
+.laptop-terminal{margin-top:15px;color:#56e5ff;font:10px/1.8 monospace}
+.laptop-type-line{overflow:hidden;white-space:nowrap;width:0;animation:laptop-type 1.25s steps(38,end) forwards}
+.laptop-screen-name{margin:9px 0 5px;font-size:31px;line-height:1.1;font-weight:700;letter-spacing:-1.5px}
+.laptop-screen-description{max-width:420px;margin:0;color:#a9bac8;font-size:12px;line-height:1.55}
+.laptop-screen-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:13px}
+.laptop-screen-tags span{padding:5px 8px;border:1px solid rgba(86,229,255,.25);border-radius:99px;color:#b5eefa;font-size:8px;opacity:0;animation:laptop-tag .35s ease forwards}
+.laptop-screen-prompt{margin-top:auto;padding-top:9px;color:#56e5ff;font:9px monospace}
+.laptop-screen-prompt i{display:inline-block;width:6px;height:12px;margin-inline-start:5px;vertical-align:middle;background:#56e5ff;animation:laptop-cursor .8s steps(2,end) infinite}
+@keyframes laptop-type{to{width:100%}}@keyframes laptop-tag{to{opacity:1}}@keyframes laptop-cursor{50%{opacity:0}}
+html[dir=rtl] .cinematic-copy h1{letter-spacing:0;font-family:'Cairo',sans-serif}
+html[dir=rtl] .cinematic-eyebrow,html[dir=rtl] .cinematic-bottomline{letter-spacing:.02em}
+@media(max-width:767px){.cinematic-hero{height:auto;min-height:880px;padding-bottom:70px}.cinematic-copy{top:105px;inset-inline:20px;width:auto}.cinematic-copy h1{font-size:clamp(40px,11vw,64px)}.cinematic-copy>p:not(.cinematic-eyebrow){font-size:13px;line-height:1.65;margin-top:16px}.cinematic-actions{gap:8px;margin-top:18px}.cinematic-actions a{min-height:42px;padding:0 14px;font-size:10px}.cinematic-scene{top:360px;height:470px;inset-inline:-15%;}.cinematic-worlds{display:none}.cinematic-bottomline{bottom:18px;font-size:8px}.cinematic-bottomline span+span{display:none}.laptop-screen-frame{width:420px;height:236px;padding:14px 16px}.laptop-screen-name{font-size:25px}.laptop-screen-description{font-size:10px}.laptop-screen-tags{gap:4px}.laptop-screen-tags span{font-size:7px;padding:4px 6px}}
+@media(prefers-reduced-motion:reduce){.cinematic-hero *{animation:none!important;scroll-behavior:auto!important}.cinematic-world{opacity:1;visibility:visible}.cinematic-actions a:hover{transform:none}}
