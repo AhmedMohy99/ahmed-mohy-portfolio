@@ -61,7 +61,10 @@ export const portfolioCopy = {
     growthTitle: 'Reach the right people. Improve every next step.',
     growthText: 'From content planning and social channel management to Meta and Google campaigns, performance analysis and conversion optimization — marketing decisions stay connected to the website and store experience.',
     growthServices: [['Social Media Management', 'Strategy, content calendars, publishing, community and reporting.'], ['Media Buying', 'Meta and Google campaign management and audience targeting.'], ['Creative Production', 'Product photography, short-form video and ad creatives.'], ['Performance Optimization', 'Review the customer journey, landing pages and conversion points.']],
-    contactForm: { intro: 'Have a product, store, AI idea or digital experience in mind? Share a few details and your mail app will open a ready-to-send inquiry.', serviceLabel: 'Service of interest', servicePlaceholder: 'Select a service', emailPlaceholder: 'Your email', projectPlaceholder: 'A little about your project (optional)', prepareLabel: 'Prepare project inquiry', openedLabel: 'Email opened', fallbackNote: 'This opens your email app with the details filled in; it does not send anything automatically.', whatsappLabel: 'Prefer WhatsApp? Let’s talk.' },
+    aiStamp: 'HUMAN-LED · AI-POWERED',
+    aiItems: [['AI Customer Support', 'Conversational AI for customer experience'], ['AI Sales Agents', 'Lead capture · qualification · booking · handoff'], ['AI Document Assistant', 'RAG · document intelligence · knowledge retrieval'], ['Data Analytics', 'Business intelligence for clearer decisions'], ['Automation Systems', 'Python workflows that remove repetitive work'], ['Lead Generation', 'Data, prospecting and growth automation']],
+    creativeLabels: ['ART DIRECTION', 'DIGITAL STORYTELLING'],
+    contactForm: { formLabel: 'Project inquiry', emailLabel: 'Your email', briefLabel: 'A short project description', intro: 'Have a product, store, AI idea or digital experience in mind? Share a few details and your mail app will open a ready-to-send inquiry.', serviceLabel: 'Service of interest', servicePlaceholder: 'Select a service', emailPlaceholder: 'Your email', projectPlaceholder: 'A little about your project (optional)', prepareLabel: 'Prepare project inquiry', openedLabel: 'Email opened', fallbackNote: 'This opens your email app with the details filled in; it does not send anything automatically.', whatsappLabel: 'Prefer WhatsApp? Let’s talk.' },
   },
   ar: {
     nav: ['الرئيسية', 'عنّي', 'الخدمات', 'أعمال مختارة', 'المنهجية', 'تواصل'],
@@ -124,7 +127,10 @@ export const portfolioCopy = {
     growthTitle: 'اجذب العملاء المناسبين. ثم حسّن كل خطوة.',
     growthText: 'من تخطيط المحتوى وإدارة صفحات التواصل إلى إعلانات Meta وGoogle وتحليل الأداء وتحسين التحويل — ترتبط القرارات التسويقية بتجربة الموقع والمتجر.',
     growthServices: [['إدارة السوشيال ميديا', 'استراتيجية، تقويم محتوى، نشر، تفاعل وتقارير.'], ['الإعلانات المدفوعة', 'إدارة حملات Meta وGoogle واستهداف الجمهور.'], ['الإنتاج الإبداعي', 'تصوير منتجات، فيديوهات قصيرة وتصميم إعلانات.'], ['تحسين الأداء', 'تحليل رحلة العميل والصفحات ونقاط التحويل.']],
-    contactForm: { intro: 'هل لديك منتج أو متجر أو فكرة للذكاء الاصطناعي أو تجربة رقمية؟ شارك بعض التفاصيل وسنجهز رسالة بريد إلكتروني لإرسالها.', serviceLabel: 'الخدمة المطلوبة', servicePlaceholder: 'اختر الخدمة', emailPlaceholder: 'بريدك الإلكتروني', projectPlaceholder: 'نبذة مختصرة عن مشروعك (اختياري)', prepareLabel: 'تجهيز طلب المشروع', openedLabel: 'تم فتح البريد', fallbackNote: 'سيتم فتح تطبيق البريد بالتفاصيل المعبأة؛ لن يتم إرسال أي شيء تلقائياً.', whatsappLabel: 'تفضل واتساب؟ لنتحدث.' },
+    aiStamp: 'بقيادة بشرية · مدعوم بالذكاء الاصطناعي',
+    aiItems: [['دعم العملاء بالذكاء الاصطناعي', 'محادثات ذكية لتجربة العملاء'], ['وكلاء المبيعات الذكية', 'استقبال العملاء · التأهيل · الحجز · التحويل'], ['مساعد المستندات الذكي', 'RAG · ذكاء المستندات · استرجاع المعرفة'], ['تحليل البيانات', 'ذكاء الأعمال لاتخاذ قرارات أوضح'], ['أنظمة الأتمتة', 'سير عمل يقلل المهام المتكررة'], ['توليد العملاء المحتملين', 'البيانات والتنقيب والنمو']],
+    creativeLabels: ['التوجيه الفني', 'السرد الرقمي'],
+    contactForm: { formLabel: 'طلب مشروع', emailLabel: 'بريدك الإلكتروني', briefLabel: 'وصف مختصر للمشروع', intro: 'هل لديك منتج أو متجر أو فكرة للذكاء الاصطناعي أو تجربة رقمية؟ شارك بعض التفاصيل وسنجهز رسالة بريد إلكتروني لإرسالها.', serviceLabel: 'الخدمة المطلوبة', servicePlaceholder: 'اختر الخدمة', emailPlaceholder: 'بريدك الإلكتروني', projectPlaceholder: 'نبذة مختصرة عن مشروعك (اختياري)', prepareLabel: 'تجهيز طلب المشروع', openedLabel: 'تم فتح البريد', fallbackNote: 'سيتم فتح تطبيق البريد بالتفاصيل المعبأة؛ لن يتم إرسال أي شيء تلقائياً.', whatsappLabel: 'تفضل واتساب؟ لنتحدث.' },
   },
 } as const
 
