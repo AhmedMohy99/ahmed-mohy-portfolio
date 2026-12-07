@@ -411,3 +411,12 @@ html,body{background:var(--bg);color:var(--fg)}
   .portfolio-sidebar-link,.portfolio-mobile-link{transition:none}
 }
 html[dir='rtl'] .portfolio-sidebar-location{writing-mode:vertical-rl}
+
+/* Editorial typography and hero availability treatment */
+.wave-title>span{font-family:'Playfair Display',serif;font-style:italic;font-weight:500;letter-spacing:-.07em}
+.wave-title{max-width:980px}
+.wave-hero-topline span:first-child{color:rgba(255,253,250,.82)}
+.wave-hero-topline .status-dot{background:#e76f61;box-shadow:0 0 0 4px rgba(231,111,97,.14)}
+.portfolio-sidebar-link:focus-visible,.portfolio-mobile-link:focus-visible,.portfolio-mobile-language:focus-visible,.portfolio-language-button:focus-visible,.portfolio-sidebar-cta:focus-visible{outline:2px solid #e76f61;outline-offset:3px}
+.portfolio-compare-controls input:focus-visible{outline:2px solid #274c77;outline-offset:4px}
+@media(min-width:768px){.portfolio-sidebar{box-shadow:8px 0 30px rgba(24,33,47,.08)}}
