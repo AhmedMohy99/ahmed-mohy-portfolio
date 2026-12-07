@@ -6,24 +6,23 @@ import * as THREE from 'three';
 import { useRef } from 'react';
 import type { MutableRefObject } from 'react';
 
-type Locale = 'en' | 'ar';
+import { cinematicCopy, type PortfolioLocale } from '@/locales/portfolio-copy';
+type Locale = PortfolioLocale;
 
 function ScreenContent({ locale }: { locale: Locale }) {
-  const ar = locale === 'ar';
-  const tags = ar ? ['مواقع', 'Shopify', 'أتمتة ذكاء اصطناعي', 'إعلانات', 'محتوى', 'تصوير'] : ['Web', 'Shopify', 'AI Automation', 'Ads', 'Content', 'Photography'];
-  const lines = ar
-    ? ['> جارٍ تشغيل منظومة النمو الرقمي…', '> الحالة: جاهز ✓']
-    : ['> booting digital growth system…', '> status: ready ✓'];
+  const screen = cinematicCopy[locale].screen;
+  const tags = screen.tags;
+  const lines = screen.lines;
   return (
     <div className="laptop-screen-copy" dir={ar ? 'rtl' : 'ltr'}>
-      <div className="laptop-screen-top"><span>AM / DIGITAL SYSTEM</span><span className="laptop-screen-live">● {ar ? 'متصل' : 'ONLINE'}</span></div>
+      <div className="laptop-screen-top"><span>AM / DIGITAL SYSTEM</span><span className="laptop-screen-live">● {screen.status}</span></div>
       <div className="laptop-terminal">
         {lines.map((line, index) => <p key={line} className="laptop-type-line" style={{ animationDelay: (index * 1.45) + 's' }}>{line}</p>)}
       </div>
-      <h2 className="laptop-screen-name">{ar ? 'أهلًا، أنا أحمد.' : "Hello, I'm Ahmed."}</h2>
-      <p className="laptop-screen-description">{ar ? 'أبني مواقع تحوّل الزوّار إلى عملاء، ومتاجر تبيع، وذكاءً اصطناعيًا يردّ على عملائك.' : 'I build websites that convert, stores that sell, and AI that answers your customers.'}</p>
+      <h2 className="laptop-screen-name">{screen.title}</h2>
+      <p className="laptop-screen-description">{screen.description}</p>
       <div className="laptop-screen-tags">{tags.map((tag, index) => <span key={tag} style={{ animationDelay: (3.1 + index * .16) + 's' }}>{tag}</span>)}</div>
-      <p className="laptop-screen-prompt">{ar ? '> مرّر للأسفل لدخول المنظومة ↓' : '> scroll to enter the system ↓'}<i /></p>
+      <p className="laptop-screen-prompt">{screen.prompt}<i /></p>
     </div>
   );
 }
