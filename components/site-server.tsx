@@ -4,6 +4,8 @@ import { WorkSection } from './work-section';
 import { ContactForm } from './contact-form';
 import { BilingualSite } from './bilingual-site';
 import { ConversionAnalytics } from './conversion-analytics';
+import { PortfolioChatbot } from './portfolio-chatbot';
+import { PortfolioEnhancements } from './portfolio/portfolio-enhancements';
 import { aiProjects, process, services } from '@/data/projects';
 import { site } from '@/lib/site';
 
@@ -60,6 +62,8 @@ export default function SiteServer() {
         </div>
       </section>
 
+      <PortfolioEnhancements />
+
       <div className="wave-marquee" aria-label="Services"><div className="wave-marquee-track"><span>WEB DEVELOPMENT ✳ AI SYSTEMS ✳ DIGITAL COMMERCE ✳ CREATIVE TECHNOLOGY ✳ 3D EXPERIENCES ✳ </span><span>WEB DEVELOPMENT ✳ AI SYSTEMS ✳ DIGITAL COMMERCE ✳ CREATIVE TECHNOLOGY ✳ 3D EXPERIENCES ✳ </span></div></div>
 
       <section id="about" className="wave-about" aria-labelledby="about-title">
@@ -108,6 +112,7 @@ export default function SiteServer() {
       </section>
 
       <footer className="wave-footer"><div className="container flex flex-col gap-5 py-8 sm:flex-row sm:items-center sm:justify-between"><a href="#top" className="display wave-footer-brand">AHMED MOHY<span>✳</span></a><span>© {new Date().getFullYear()} {site.shortName}. ALL RIGHTS RESERVED.</span><span>BUILT WITH INTENTION · CAIRO, EGYPT</span></div></footer>
+      <PortfolioChatbot />
     </main>
   );
 }
