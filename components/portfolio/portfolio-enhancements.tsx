@@ -40,7 +40,7 @@ export function PortfolioEnhancements() {
               <span className="portfolio-metric-kicker">{ar ? 'التوقيت المحلي · القاهرة' : 'LOCAL TIME · CAIRO'}</span>
               <strong><Clock3 size={15} /> {time}</strong>
             </div>
-            <span className="portfolio-timezone">UTC+2</span>
+            <span className="portfolio-timezone">{ar ? "القاهرة" : "Africa/Cairo"}</span>
           </div>
           {metrics.map(({ value, label, icon: Icon }) => (
             <div className="portfolio-metric" key={label}>
