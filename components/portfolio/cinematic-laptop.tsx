@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import dynamic from 'next/dynamic';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -21,12 +21,14 @@ export function CinematicLaptop({ locale }: { locale: Locale }) {
   const section = useRef<HTMLElement>(null);
   const copy = useRef<HTMLDivElement>(null);
   const progress = useRef({ value: 0 });
+  const [staticMode, setStaticMode] = useState(false);
   const worldCards = useRef<Array<HTMLDivElement | null>>([]);
 
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const mobile = window.matchMedia('(max-width: 767px)').matches;
+    setStaticMode(reduced || mobile);
     if (reduced || mobile) {
       progress.current.value = .42;
       worldCards.current.forEach((node) => { if (node) gsap.set(node, { autoAlpha: 1, y: 0 }); });
@@ -67,7 +69,7 @@ export function CinematicLaptop({ locale }: { locale: Locale }) {
         </div>
       </div>
       <div className="cinematic-scene" aria-hidden="true">
-        <LaptopCanvas progress={progress} locale={locale} />
+        <LaptopCanvas progress={progress} locale={locale} staticMode={staticMode} />
       </div>
       <div className="cinematic-worlds" aria-label={ar ? 'مجالات الحلول الرقمية' : 'Digital solution areas'}>
         {worlds.map((world, index) => (
