@@ -15,7 +15,7 @@ const copy = {
     welcome: "Hi 👋 I'm Ahmed's portfolio assistant. How can I help?",
     placeholder: 'Ask me anything…',
     send: 'Send', language: 'العربية', restart: 'New chat', call: 'Arrange a call', live: 'Talk to live agent',
-    close: 'Close assistant', online: 'Online · Ready to help', popular: 'Popular questions',
+    close: 'Close assistant', online: 'AI connected · Ready to help', demo: 'Demo · Portfolio knowledge', popular: 'Popular questions',
     starters: ['What services do you offer?', 'Can I see your recent projects?', 'How can we start a project?'],
   },
   ar: {
@@ -24,7 +24,7 @@ const copy = {
     welcome: 'مرحباً 👋 أنا مساعد أحمد. كيف يمكنني مساعدتك؟',
     placeholder: 'اكتب سؤالك…',
     send: 'إرسال', language: 'EN', restart: 'محادثة جديدة', call: 'رتّب مكالمة', live: 'تحدث مع الوكيل المباشر',
-    close: 'إغلاق المساعد', online: 'متصل · جاهز للمساعدة', popular: 'أسئلة شائعة',
+    close: 'إغلاق المساعد', online: 'الذكاء الاصطناعي متصل · جاهز للمساعدة', demo: 'نسخة تجريبية · معرفة معرض الأعمال', popular: 'أسئلة شائعة',
     starters: ['ما الخدمات التي تقدمها؟', 'هل يمكنني مشاهدة أحدث مشاريعك؟', 'كيف يمكننا بدء مشروع؟'],
   },
 } as const;
@@ -35,6 +35,7 @@ export function PortfolioChatbot() {
   const [messages, setMessages] = useState<Message[]>([]);
   const [input, setInput] = useState('');
   const [loading, setLoading] = useState(false);
+  const [demoMode, setDemoMode] = useState(true);
   const endRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const t = copy[lang];
@@ -77,8 +78,10 @@ export function PortfolioChatbot() {
       const response = await fetch('/api/chat', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ message: value, lang, messages: history }) });
       if (!response.ok) throw new Error('Chat request failed');
       const data = await response.json();
+      setDemoMode(data.mode !== 'ai');
       setMessages((current) => [...current, { role: 'assistant', text: data.reply || t.welcome }]);
     } catch {
+      setDemoMode(true);
       setMessages((current) => [...current, { role: 'assistant', text: lang === 'ar' ? 'حدث خطأ مؤقتاً. حاول مرة أخرى.' : 'Something went wrong. Please try again.' }]);
     } finally { setLoading(false); }
   };
@@ -110,7 +113,7 @@ export function PortfolioChatbot() {
             <div className="flex min-w-0 items-center gap-3">
               <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white/10 ring-1 ring-white/10"><Bot size={19} /></span>
               <div className="min-w-0">
-                <div className="flex flex-wrap items-center gap-2"><h2 className="truncate font-medium">{t.title}</h2><span className="inline-flex shrink-0 items-center gap-1 rounded-full border border-white/10 bg-white/5 px-2 py-0.5 text-[9px] font-medium text-white/70"><span className="h-1.5 w-1.5 rounded-full bg-emerald-300" />{t.online}</span></div>
+                <div className="flex flex-wrap items-center gap-2"><h2 className="truncate font-medium">{t.title}</h2><span className="inline-flex shrink-0 items-center gap-1 rounded-full border border-white/10 bg-white/5 px-2 py-0.5 text-[9px] font-medium text-white/70"><span className={`h-1.5 w-1.5 rounded-full ${demoMode ? 'bg-amber-300' : 'bg-emerald-300'}`} />{demoMode ? t.demo : t.online}</span></div>
                 <p className="mt-1 line-clamp-2 text-xs text-white/60">{t.subtitle}</p>
               </div>
             </div>
