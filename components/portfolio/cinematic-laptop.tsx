@@ -22,7 +22,15 @@ export function CinematicLaptop({ locale }: { locale: Locale }) {
   const copy = useRef<HTMLDivElement>(null);
   const progress = useRef({ value: 0 });
   const [staticMode, setStaticMode] = useState(false);
+  const [sceneActive, setSceneActive] = useState(true);
   const worldCards = useRef<Array<HTMLDivElement | null>>([]);
+
+  useEffect(() => {
+    if (!section.current) return;
+    const observer = new IntersectionObserver(([entry]) => setSceneActive(entry.isIntersecting), { rootMargin: '180px' });
+    observer.observe(section.current);
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
@@ -69,7 +77,7 @@ export function CinematicLaptop({ locale }: { locale: Locale }) {
         </div>
       </div>
       <div className="cinematic-scene" aria-hidden="true">
-        <LaptopCanvas progress={progress} locale={locale} staticMode={staticMode} />
+        <LaptopCanvas progress={progress} locale={locale} staticMode={staticMode} active={sceneActive} />
       </div>
       <div className="cinematic-worlds" aria-label={ar ? 'مجالات الحلول الرقمية' : 'Digital solution areas'}>
         {worlds.map((world, index) => (
