@@ -49,7 +49,7 @@ export const portfolioCopy = {
       ['Facebook and Instagram management, content calendars, publishing, community management, positioning and reporting.', 'A brand communicates inconsistently or lacks a repeatable system for publishing and responding.', 'A practical social media plan with a content rhythm, creative direction, community guidelines and reporting.', 'Social content builds awareness and trust, then sends interested people to the website, store or inquiry journey.', 'We Wave Agency — a digital brand and portfolio experience.'],
       ['Product and commercial photography, product visuals, promotional video, editing, reels, short-form content and ad creative.', 'Products are difficult to evaluate online or visual content does not reflect the quality of the offer.', 'A creative direction and production plan for product imagery, video and campaign assets.', 'Creative assets strengthen product pages, social content, ads and the overall customer experience.', 'LARO Cosmetics — a product-focused storefront experience.'],
       ['AI chatbots, customer support, sales assistants, workflow automation, WhatsApp and CRM integrations, lead qualification and handoff.', 'Customers wait for answers, teams repeat routine tasks or leads arrive without useful context.', 'A practical AI assistant or workflow with clear boundaries, relevant knowledge and a human handoff.', 'AI connects the website, messaging channels and customer workflow so responses and follow-up stay coordinated.', 'AI Sales Lab — explore the existing AI-focused experience.'],
-    ],,
+    ],
     assistant: 'Ask Ahmed AI',
     languages: 'العربية',
     ecosystemTag: 'ONE CONNECTED SYSTEM · 01—07',
