@@ -125,7 +125,7 @@ export default function RedesignSite() {
               <h2 id="ecosystem-title" className="max-w-xl text-4xl font-semibold leading-[1.02] tracking-[-.06em] sm:text-6xl">{t.ecosystemTitle}</h2>
               <p className="max-w-xl text-sm leading-7 text-white/55">{t.ecosystemText}</p>
             </div>
-            <div className="mt-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="ecosystem-chain mt-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
               {t.ecosystemSteps.map((step, index) => <div key={step} className="ecosystem-step group relative flex min-h-[116px] flex-col justify-between overflow-hidden rounded-2xl border border-white/10 bg-white/[.035] p-5 transition hover:border-[#56e5ff]/50 hover:bg-white/[.07]" style={{ animationDelay: (index * .08) + 's' }}>
                 <span className="text-[10px] text-[#56e5ff]">0{index + 1}</span><strong className="text-sm font-medium">{step}</strong><span className="absolute bottom-5 end-5 text-lg text-white/20 transition group-hover:text-[#56e5ff]">{index === 6 ? '↗' : '→'}</span>
               </div>)}
