@@ -15,6 +15,8 @@ type ContactFormLabels = {
   fallbackNote: string;
   whatsappLabel: string;
   formLabel: string;
+  nameLabel: string;
+  namePlaceholder: string;
   emailLabel: string;
   briefLabel: string;
 };
@@ -38,6 +40,8 @@ export function ContactForm({
     intro: 'Have a product, store, AI idea or digital experience in mind? Share a few details and your mail app will open a ready-to-send inquiry.',
     serviceLabel,
     servicePlaceholder: 'Select a service',
+    nameLabel: 'Your name',
+    namePlaceholder: 'Your name',
     emailPlaceholder: 'Your email',
     projectPlaceholder: 'A little about your project (optional)',
     prepareLabel: 'Prepare project inquiry',
@@ -49,6 +53,7 @@ export function ContactForm({
     briefLabel: 'A short project description',
     ...labels,
   };
+  const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [service, setService] = useState(defaultService);
   const [message, setMessage] = useState('');
@@ -60,14 +65,14 @@ export function ContactForm({
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    if (!email.trim()) return;
+    if (!name.trim() || !email.trim()) return;
     const subject = encodeURIComponent(locale === 'ar' ? 'طلب مشروع — أحمد محي' : 'Project Inquiry — Ahmed Mohy');
     const body = encodeURIComponent(locale === 'ar' ? [
-      'مرحباً أحمد،', '', 'بريدي الإلكتروني: ' + email.trim() + '.',
+      'مرحباً أحمد،', '', 'الاسم: ' + name.trim() + '.', 'بريدي الإلكتروني: ' + email.trim() + '.',
       service ? 'الخدمة المطلوبة: ' + service : '',
       message.trim() ? 'تفاصيل المشروع: ' + message.trim() : '', '', 'أرغب في مناقشة مشروع.'
     ].filter(Boolean).join('\n') : [
-      'Hello Ahmed,', '', 'My email is ' + email.trim() + '.',
+      'Hello Ahmed,', '', 'Name: ' + name.trim() + '.', 'Email: ' + email.trim() + '.',
       service ? 'Service of interest: ' + service : '',
       message.trim() ? 'Project brief: ' + message.trim() : '', '', 'I would like to discuss a project.'
     ].filter(Boolean).join('\n'));
@@ -88,6 +93,8 @@ export function ContactForm({
             </select>
           </div>
         )}
+        <label className="sr-only" htmlFor="contact-name">{text.nameLabel}</label>
+        <input id="contact-name" name="name" type="text" required autoComplete="name" value={name} onChange={(event) => { setName(event.target.value); setOpened(false); }} placeholder={text.namePlaceholder} className="min-h-12 w-full rounded-xl border border-[var(--line-strong)] bg-white px-4 text-[var(--fg)] outline-none placeholder:text-[var(--muted)] focus:border-[var(--accent)] focus:ring-4 focus:ring-[rgba(66,102,83,.1)]" />
         <label className="sr-only" htmlFor="email">{text.emailLabel}</label>
         <input id="email" name="email" type="email" required autoComplete="email" value={email} onChange={(event) => { setEmail(event.target.value); setOpened(false); }} placeholder={text.emailPlaceholder} className="min-h-12 w-full rounded-xl border border-[var(--line-strong)] bg-white px-4 text-[var(--fg)] outline-none placeholder:text-[var(--muted)] focus:border-[var(--accent)] focus:ring-4 focus:ring-[rgba(66,102,83,.1)]" />
         <label className="sr-only" htmlFor="project-brief">{text.briefLabel}</label>
