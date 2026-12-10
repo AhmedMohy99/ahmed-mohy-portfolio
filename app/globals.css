@@ -488,3 +488,12 @@ html[dir=rtl] .cinematic-eyebrow,html[dir=rtl] .cinematic-bottomline{letter-spac
   .laptop-screen-description{min-height:3.2em}
   .laptop-screen-tags{margin-top:8px}
 }
+
+.laptop-fallback-screen{display:flex;flex-direction:column;gap:8px;max-height:72%;overflow:hidden;text-align:start}
+.laptop-fallback-terminal{color:#56e5ff;font:9px/1.5 monospace}
+.laptop-fallback-screen strong{font-size:clamp(18px,2vw,30px);line-height:1.15}
+.laptop-fallback-screen p{margin:0;color:#a9bac8;font-size:11px;line-height:1.5}
+.laptop-fallback-tags{display:flex;flex-wrap:wrap;gap:5px}
+.laptop-fallback-tags span{padding:3px 7px;border:1px solid rgba(86,229,255,.25);border-radius:99px;color:#b5eefa;font-size:8px}
+.laptop-fallback-screen small{margin-top:auto;color:#56e5ff;font:9px/1.4 monospace}
+@media(max-width:767px){.laptop-fallback-screen{left:20%;right:20%;padding:14px}.laptop-fallback-screen p{font-size:9px}}
