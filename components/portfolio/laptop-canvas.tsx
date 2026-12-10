@@ -9,21 +9,20 @@ import type { MutableRefObject } from 'react';
 import { cinematicCopy, type PortfolioLocale } from '@/locales/portfolio-copy';
 type Locale = PortfolioLocale;
 
-function ScreenContent({ locale }: { locale: Locale }) {
+function ScreenContent({ locale, screenRef }: { locale: Locale; screenRef: MutableRefObject<HTMLDivElement | null> }) {
   const screen = cinematicCopy[locale].screen;
   const ar = locale === 'ar';
-  const tags = screen.tags;
-  const lines = screen.lines;
+  const segments = [...screen.lines, screen.title, screen.description, screen.tags.join(' · '), screen.prompt];
   return (
-    <div className="laptop-screen-copy" dir={ar ? 'rtl' : 'ltr'}>
+    <div ref={screenRef} className="laptop-screen-copy" dir={ar ? 'rtl' : 'ltr'}>
       <div className="laptop-screen-top"><span>AM / DIGITAL SYSTEM</span><span className="laptop-screen-live">● {screen.status}</span></div>
       <div className="laptop-terminal">
-        {lines.map((line, index) => <p key={line} className="laptop-type-line" style={{ animationDelay: (index * 1.45) + 's' }}>{line}</p>)}
+        {segments.slice(0, 2).map((line, index) => <p key={index} className="laptop-type-line" data-type-text={line} data-type-segment />)}
       </div>
-      <h2 className="laptop-screen-name">{screen.title}</h2>
-      <p className="laptop-screen-description">{screen.description}</p>
-      <div className="laptop-screen-tags">{tags.map((tag, index) => <span key={tag} style={{ animationDelay: (3.1 + index * .16) + 's' }}>{tag}</span>)}</div>
-      <p className="laptop-screen-prompt">{screen.prompt}<i /></p>
+      <h2 className="laptop-screen-name" data-type-text={segments[2]} data-type-segment />
+      <p className="laptop-screen-description" data-type-text={segments[3]} data-type-segment />
+      <div className="laptop-screen-tags"><span className="laptop-screen-tag-line" data-type-text={segments[4]} data-type-segment /></div>
+      <p className="laptop-screen-prompt"><span data-type-text={segments[5]} data-type-segment /><i aria-hidden="true" /></p>
     </div>
   );
 }
@@ -34,9 +33,26 @@ function LaptopScene({ progress, locale, staticMode }: { progress: MutableRefObj
   const signal = useRef<THREE.Group>(null!);
   const keyboard = useRef<THREE.Group>(null!);
   const screenGlow = useRef<THREE.Mesh>(null!);
+  const screenRef = useRef<HTMLDivElement | null>(null);
 
   useFrame(({ camera, clock }) => {
     const p = progress.current.value;
+    const typingProgress = staticMode ? 1 : THREE.MathUtils.clamp((p - .28) / .36, 0, 1);
+    const root = screenRef.current;
+    if (root) {
+      const segments = Array.from(root.querySelectorAll<HTMLElement>('[data-type-segment]'));
+      const total = segments.reduce((sum, node) => sum + (node.dataset.typeText?.length ?? 0), 0);
+      let remaining = Math.floor(total * typingProgress);
+      for (const node of segments) {
+        const text = node.dataset.typeText ?? '';
+        const visible = Math.min(text.length, remaining);
+        const nextText = text.slice(0, visible);
+        if (node.textContent !== nextText) node.textContent = nextText;
+        remaining -= visible;
+      }
+      root.classList.toggle('is-typing', typingProgress > 0 && typingProgress < 1);
+    }
+
     if (staticMode) {
       if (lid.current) lid.current.rotation.x = THREE.MathUtils.lerp(-Math.PI / 2, .35, THREE.MathUtils.clamp((p - .12) / .28, 0, 1));
       camera.position.set(0, 2.15, 7.2);
@@ -56,7 +72,7 @@ function LaptopScene({ progress, locale, staticMode }: { progress: MutableRefObj
       signal.current.scale.setScalar(.001 + reveal * .999);
       signal.current.children.forEach((child, index) => {
         child.visible = p > .43 + index * .018;
-      child.position.y = .14 + Math.sin(clock.elapsedTime * 2.5 + index) * .025;
+        child.position.y = .14 + Math.sin(clock.elapsedTime * 2.5 + index) * .025;
       });
     }
     if (keyboard.current) {
@@ -125,14 +141,13 @@ function LaptopScene({ progress, locale, staticMode }: { progress: MutableRefObj
             <meshBasicMaterial color="#06101a" />
           </mesh>
           <Html transform position={[0, 1.22, .085]} distanceFactor={140} center zIndexRange={[30, 0]}>
-            <div className="laptop-screen-frame"><ScreenContent locale={locale} /></div>
+            <div className="laptop-screen-frame"><ScreenContent locale={locale} screenRef={screenRef} /></div>
           </Html>
         </group>
       </group>
     </>
   );
 }
-
 
 export function LaptopCanvas({ progress, locale, staticMode, active }: { progress: MutableRefObject<{ value: number }>; locale: 'en' | 'ar'; staticMode: boolean; active: boolean }) {
   const screen = cinematicCopy[locale].screen;
