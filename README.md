@@ -43,3 +43,7 @@ The GitHub Actions workflow runs both checks on pushes to `main` and pull reques
 ## Environment
 
 The AI assistant can use the OpenAI API when `OPENAI_API_KEY` is configured. If the key is not available, the assistant falls back to the built-in FAQ responses.
+
+## Documentation
+
+See [DOCUMENTATION.md](./DOCUMENTATION.md) for the homepage architecture, content editing guide, bilingual and accessibility notes, AI/contact configuration, SEO, validation commands, deployment workflow and known limitations.
