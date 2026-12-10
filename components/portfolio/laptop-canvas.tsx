@@ -12,7 +12,7 @@ type Locale = PortfolioLocale;
 function ScreenContent({ locale, screenRef }: { locale: Locale; screenRef: MutableRefObject<HTMLDivElement | null> }) {
   const screen = cinematicCopy[locale].screen;
   const ar = locale === 'ar';
-  const segments = [...screen.lines, screen.title, screen.description, screen.tags.join(' · '), screen.prompt];
+  const segments = [...screen.lines, screen.title, screen.description, ...screen.tags, screen.prompt];
   return (
     <div ref={screenRef} className="laptop-screen-copy" dir={ar ? 'rtl' : 'ltr'}>
       <div className="laptop-screen-top"><span>AM / DIGITAL SYSTEM</span><span className="laptop-screen-live">● {screen.status}</span></div>
@@ -21,8 +21,8 @@ function ScreenContent({ locale, screenRef }: { locale: Locale; screenRef: Mutab
       </div>
       <h2 className="laptop-screen-name" data-type-text={segments[2]} data-type-segment />
       <p className="laptop-screen-description" data-type-text={segments[3]} data-type-segment />
-      <div className="laptop-screen-tags"><span className="laptop-screen-tag-line" data-type-text={segments[4]} data-type-segment /></div>
-      <p className="laptop-screen-prompt"><span data-type-text={segments[5]} data-type-segment /><i aria-hidden="true" /></p>
+      <div className="laptop-screen-tags">{screen.tags.map((tag, index) => <span key={tag} className="laptop-screen-tag-line" data-type-text={tag} data-type-segment />)}</div>
+      <p className="laptop-screen-prompt"><span data-type-text={segments[4 + screen.tags.length]} data-type-segment /><i aria-hidden="true" /></p>
     </div>
   );
 }
