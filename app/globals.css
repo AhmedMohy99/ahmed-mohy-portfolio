@@ -497,3 +497,18 @@ html[dir=rtl] .cinematic-eyebrow,html[dir=rtl] .cinematic-bottomline{letter-spac
 .laptop-fallback-tags span{padding:3px 7px;border:1px solid rgba(86,229,255,.25);border-radius:99px;color:#b5eefa;font-size:8px}
 .laptop-fallback-screen small{margin-top:auto;color:#56e5ff;font:9px/1.4 monospace}
 @media(max-width:767px){.laptop-fallback-screen{left:20%;right:20%;padding:14px}.laptop-fallback-screen p{font-size:9px}}
+
+
+/* Connected customer journey */
+.ecosystem-chain .ecosystem-step{animation:ecosystem-enter .7s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--step-index, 0) * 90ms)}
+.ecosystem-chain .ecosystem-step:nth-child(1){--step-index:0}
+.ecosystem-chain .ecosystem-step:nth-child(2){--step-index:1}
+.ecosystem-chain .ecosystem-step:nth-child(3){--step-index:2}
+.ecosystem-chain .ecosystem-step:nth-child(4){--step-index:3}
+.ecosystem-chain .ecosystem-step:nth-child(5){--step-index:4}
+.ecosystem-chain .ecosystem-step:nth-child(6){--step-index:5}
+.ecosystem-chain .ecosystem-step:nth-child(7){--step-index:6}
+.ecosystem-chain .ecosystem-step::after{content:'';position:absolute;inset-inline-start:-40%;top:0;width:35%;height:1px;background:linear-gradient(90deg,transparent,rgba(86,229,255,.8),transparent);opacity:0;animation:ecosystem-signal 5.6s ease-in-out infinite;animation-delay:calc(var(--step-index, 0) * 420ms)}
+@keyframes ecosystem-enter{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@keyframes ecosystem-signal{0%,12%{opacity:0;transform:translateX(-40%)}25%{opacity:1}60%,100%{opacity:0;transform:translateX(360%)}}
+@media(prefers-reduced-motion:reduce){.ecosystem-chain .ecosystem-step,.ecosystem-chain .ecosystem-step::after{animation:none!important}}
