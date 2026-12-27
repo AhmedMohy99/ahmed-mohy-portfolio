@@ -5,7 +5,7 @@ import dynamic from 'next/dynamic';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
-import { cinematicCopy, cinematicWorlds, type PortfolioLocale } from '@/locales/portfolio-copy';
+import { cinematicCopy, cinematicWorlds, portfolioCopy, type PortfolioLocale } from '@/locales/portfolio-copy';
 
 type Locale = PortfolioLocale;
 
@@ -126,7 +126,7 @@ export function CinematicLaptop({ locale }: { locale: Locale }) {
           <a href="#work">{hero.explore} <span>↗</span></a>
           <a href="#contact">{hero.contact} <span>↗</span></a>
         </div>
-        <div className="cinematic-proof">{hero.proof.split(' · ').map((item) => <span key={item}>{item}</span>)}</div>
+        <div className="cinematic-proof">{portfolioCopy[locale].proof.split(' · ').map((item) => <span key={item}>{item}</span>)}</div>
       </div>
 
       <div className="cinematic-scene" aria-hidden="true">
@@ -144,7 +144,7 @@ export function CinematicLaptop({ locale }: { locale: Locale }) {
       </div>
 
       <div className="cinematic-bottomline">
-        <span>{hero.scroll} <b>↓</b></span>
+        <span>{portfolioCopy[locale].scroll} <b>↓</b></span>
         <span>{hero.location}</span>
       </div>
       <div className="cinematic-scroll-track" aria-hidden="true"><i /></div>
