@@ -1,152 +1,221 @@
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
-import Image from 'next/image';
-import {
-  ArrowDown, ArrowRight, ArrowUpRight, Bot, Check, ChevronDown, Code2,
-  Globe2, Layers3, MessageCircle, Palette, Search, Send, Sparkles, Workflow, X,
-} from 'lucide-react';
-import { CinematicLaptop } from './cinematic-laptop';
+import { useState } from 'react';
+import Link from 'next/link';
+import { ArrowUpRight, Check, Menu, Plus, X } from 'lucide-react';
 import { ContactForm } from '@/components/contact-form';
 import { PortfolioChatbot } from '@/components/portfolio-chatbot';
-import { projects, process } from '@/data/projects';
+import { projects, process as steps } from '@/data/projects';
+import { persistLocale } from '@/lib/i18n';
 import { site } from '@/lib/site';
 import { useLocale } from '@/locales/use-locale';
 import { portfolioCopy } from '@/locales/portfolio-copy';
 import { translateProjectContent } from '@/locales/project-content';
+import s from './redesign-site.module.css';
 
-type Category = 'all' | 'web' | 'ecommerce' | 'shopify' | 'uiux' | 'growth';
+const navIds = ['about', 'services', 'work', 'process', 'contact'] as const;
+const featured = projects.filter((project) => project.featured);
 
-const copy = portfolioCopy;;
-
-const serviceReferences = [
-  { label: 'Saffa Fashion', href: '/work/saffa-fashion' },
-  { label: 'AI & Automation', href: '/expertise' },
-  { label: 'Royal Watch', href: '/work/royal-watch' },
-  { label: 'We Wave Agency', href: '/work/we-wave-agency' },
+const arSteps = [
+  ['اكتشف', 'فهم العلامة التجارية والمنتج والتحدي قبل بدء التصميم.'],
+  ['صمّم', 'تخطيط تجربة المستخدم والبنية والاتجاه البصري.'],
+  ['ابنِ', 'بناء المنتج على أساس سريع وسهل الوصول والصيانة.'],
+  ['طوّر', 'التحسين والتطوير بعد الإطلاق لتحقيق نتائج أفضل.'],
 ];
-
-const categoryLabels: Record<Category, { en: string; ar: string }> = {
-  all: { en: 'All work', ar: 'كل الأعمال' },
-  web: { en: 'Web', ar: 'مواقع' },
-  ecommerce: { en: 'E-commerce', ar: 'تجارة إلكترونية' },
-  shopify: { en: 'Shopify', ar: 'Shopify' },
-  uiux: { en: 'UI/UX', ar: 'تجربة المستخدم' },
-  growth: { en: 'Growth', ar: 'النمو' },
-};
-
-function matchesCategory(categories: readonly string[], filter: Category) {
-  if (filter === 'all') return true;
-  if (filter === 'ecommerce') return categories.includes('ecommerce') || categories.includes('shopify');
-  return categories.includes(filter);
-}
 
 export default function RedesignSite() {
   const locale = useLocale();
   const ar = locale === 'ar';
-  const t = copy[ar ? 'ar' : 'en'];
+  const t = portfolioCopy[locale];
+  const tr = (value: string) => (ar ? translateProjectContent(value) : value);
+
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [preview, setPreview] = useState(0);
+  const [showAll, setShowAll] = useState(false);
+  const [service, setService] = useState<string>('');
+
+  const shown = showAll ? projects : projects.slice(0, 4);
+  const current = featured[preview] ?? projects[0];
+  // t.nav is: Home, About, Services, Selected work, Process, Contact
+  const links = navIds.map((id, i) => ({ id, label: t.nav[i + 1] }));
+
   const switchLanguage = () => {
     const next = ar ? 'en' : 'ar';
-    window.localStorage.setItem('ahmed-language', next);
-    document.cookie = `ahmed-language=${next}; Path=/; Max-Age=31536000; SameSite=Lax`;
-    document.documentElement.lang = next;
-    document.documentElement.dir = next === 'ar' ? 'rtl' : 'ltr';
+    persistLocale(next);
     window.dispatchEvent(new CustomEvent('portfolio-language-change', { detail: next }));
   };
-  const [activeCategory, setActiveCategory] = useState<Category>('all');
-  const [activeService, setActiveService] = useState(0);
-  const [query, setQuery] = useState('');
-  const [activeNav, setActiveNav] = useState('cinematic-hero');
-
-  useEffect(() => {
-    const ids = ['cinematic-hero', 'about', 'services', 'work', 'process', 'contact'];
-    const elements = ids.map((id) => document.getElementById(id)).filter((element): element is HTMLElement => Boolean(element));
-    const observer = new IntersectionObserver((entries) => {
-      const current = entries.filter((entry) => entry.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-      if (current) setActiveNav(current.target.id);
-    }, { rootMargin: '-30% 0px -58% 0px', threshold: [0, .2, .45, .7] });
-    elements.forEach((element) => observer.observe(element));
-    return () => observer.disconnect();
-  }, []);
-  const visibleProjects = useMemo(() => projects.filter((project) =>
-    matchesCategory(project.category, activeCategory) &&
-    (!query.trim() || `${project.name} ${project.description} ${project.tag} ${translateProjectContent(project.name)} ${translateProjectContent(project.description)} ${translateProjectContent(project.tag)}`.toLowerCase().includes(query.toLowerCase())),
-  ), [activeCategory, query]);
-
-  const navIds = ['cinematic-hero', 'about', 'services', 'work', 'process', 'contact'];
-  const icons = [Code2, Bot, Palette, Workflow];
 
   return (
-    <main id="top" dir={ar ? 'rtl' : 'ltr'} className="min-h-screen overflow-x-clip bg-[#f4f1e9] text-[#171a19] selection:bg-[#c6d9a4] selection:text-[#171a19]">
-      <aside className="fixed inset-y-0 start-0 z-50 hidden w-[88px] flex-col items-center justify-between border-e border-black/10 bg-[#f4f1e9]/90 py-7 backdrop-blur-xl lg:flex">
-        <a href="#top" className="grid h-11 w-11 place-items-center rounded-full bg-[#171a19] text-sm font-semibold tracking-tight text-white" aria-label="Ahmed Mohy">AM</a>
-        <nav aria-label="Main navigation" className="flex flex-col items-center gap-7">
-          {navIds.map((id, i) => <a key={id} href={`#${id}`} title={t.nav[i]} aria-current={activeNav === id ? 'location' : undefined} className={`group relative grid h-10 w-10 place-items-center rounded-full transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8b9b70] ${activeNav === id ? 'bg-[#171a19] text-white' : 'text-[#777970] hover:bg-[#171a19] hover:text-white'}`}><span className="text-[10px] font-semibold tracking-widest">0{i + 1}</span><span className="pointer-events-none absolute start-12 whitespace-nowrap rounded-full bg-[#171a19] px-3 py-2 text-xs text-white opacity-0 shadow-lg transition group-hover:opacity-100">{t.nav[i]}</span></a>)}
-        </nav>
-        <button onClick={switchLanguage} className="min-h-11 rounded-full border border-black/15 px-3 py-2 text-[10px] font-semibold tracking-wide hover:bg-white" aria-label="Switch language">{ar ? 'EN' : 'عربي'}</button>
-      </aside>
-
-      <header className="fixed inset-x-0 top-0 z-40 border-b border-black/5 bg-[#f4f1e9]/85 backdrop-blur-xl lg:start-[88px]">
-        <div className="mx-auto flex h-[68px] max-w-[1440px] items-center justify-between px-5 sm:px-8 lg:px-12">
-          <a href="#top" className="text-sm font-semibold tracking-[-.04em]">AHMED MOHY<span className="ms-1 text-[#84966b]">✳</span></a>
-          <div className="flex items-center gap-3">
-            <span className="hidden items-center gap-2 text-[10px] font-medium uppercase tracking-[.16em] text-[#74766f] sm:inline-flex"><i className="h-1.5 w-1.5 rounded-full bg-[#7b9463]" />{t.available}</span>
-            <a href="#contact" className="inline-flex min-h-10 items-center gap-2 rounded-full bg-[#171a19] px-4 text-xs font-medium text-white transition hover:bg-[#465044]">{t.contact}<ArrowUpRight size={14} /></a>
-            <button onClick={switchLanguage} className="min-h-11 rounded-full border border-black/15 px-3 py-2 text-[10px] font-semibold lg:hidden">{ar ? 'EN' : 'عربي'}</button>
+    <div id="top" className={s.page} dir={ar ? 'rtl' : 'ltr'}>
+      <header className={s.header}>
+        <div className={`${s.wrap} ${s.bar}`}>
+          <a href="#top" className={s.brand}>{site.shortName}</a>
+          <nav className={s.nav} aria-label={ar ? 'القائمة الرئيسية' : 'Main navigation'}>
+            {links.map((link) => <a key={link.id} href={`#${link.id}`}>{link.label}</a>)}
+          </nav>
+          <div className={s.barActions}>
+            <button type="button" className={s.lang} onClick={switchLanguage}>{ar ? 'English' : 'العربية'}</button>
+            <a href="#contact" className={`${s.button} ${s.primary} ${s.headerCta}`}>{t.contact}</a>
+            <button type="button" className={s.menuButton} onClick={() => setMenuOpen(!menuOpen)} aria-expanded={menuOpen} aria-label={ar ? 'القائمة' : 'Menu'}>
+              {menuOpen ? <X size={20} /> : <Menu size={20} />}
+            </button>
           </div>
         </div>
+        {menuOpen && (
+          <nav className={s.drawer} aria-label={ar ? 'قائمة الهاتف' : 'Mobile navigation'}>
+            {links.map((link) => <a key={link.id} href={`#${link.id}`} onClick={() => setMenuOpen(false)}>{link.label}</a>)}
+          </nav>
+        )}
       </header>
 
-      <div id="main-content" className="lg:ps-[88px]">
-        <CinematicLaptop locale={locale} />
-
-        <section id="about" className="bg-[#f4f1e9] py-24 sm:py-32">
-          <div className="mx-auto grid max-w-[1240px] gap-12 px-5 sm:px-8 lg:grid-cols-[.8fr_1.2fr] lg:gap-24 lg:px-12">
-            <div><p className="mb-7 text-[10px] font-semibold uppercase tracking-[.2em] text-[#828579]">{t.aboutTag}</p><h2 className="max-w-md text-5xl font-semibold leading-[1.02] tracking-[-.065em] sm:text-6xl">{t.aboutTitle}</h2></div>
-            <div><p className="max-w-2xl text-2xl leading-snug tracking-[-.035em] text-[#3e453f] sm:text-3xl">{t.aboutLead}</p><p className="mt-6 max-w-2xl text-sm leading-8 text-[#777970]">{t.aboutText}</p><div className="mt-12 grid gap-0 border-t border-black/10 sm:grid-cols-2">{t.principles.map((item, i) => <div key={item} className="flex items-center gap-4 border-b border-black/10 py-5"><span className="text-[10px] text-[#8b9b70]">0{i + 1}</span><strong className="text-sm font-medium">{item}</strong></div>)}</div></div>
+      <main>
+        <section className={`${s.wrap} ${s.hero}`}>
+          <div>
+            <h1>{t.headlineA} {t.headlineB}.</h1>
+            <p className={s.lead}>{t.intro}</p>
+            <div className={s.actions}>
+              <a href="#contact" className={`${s.button} ${s.primary}`}>{t.contact}</a>
+              <a href="#work" className={`${s.button} ${s.secondary}`}>{t.explore}</a>
+            </div>
+            <p className={s.status}><i aria-hidden="true" />{t.available}</p>
           </div>
-        </section>
 
-        <section id="services" className="bg-[#e7e4da] py-24 sm:py-32">
-          <div className="mx-auto max-w-[1240px] px-5 sm:px-8 lg:px-12">
-            <p className="mb-7 text-[10px] font-semibold uppercase tracking-[.2em] text-[#828579]">{t.serviceTag}</p>
-            <div className="grid gap-8 lg:grid-cols-[.9fr_1.1fr]"><div><h2 className="max-w-xl text-5xl font-semibold leading-[1.02] tracking-[-.065em] sm:text-6xl">{t.serviceTitle}</h2><p className="mt-6 max-w-md text-sm leading-7 text-[#777970]">{t.serviceIntro}</p><div className="mt-10 flex flex-col border-t border-black/10">{t.categories.map((serviceTitle, i) => { const Icon = icons[i]; return <button key={serviceTitle} onClick={() => setActiveService(i)} className={`group flex items-center gap-4 border-b border-black/10 py-5 text-start transition ${activeService === i ? 'text-[#171a19]' : 'text-[#85877e] hover:text-[#171a19]'}`} aria-pressed={activeService === i}><span className="text-[10px]">0{i + 1}</span><Icon size={18} strokeWidth={1.5} /><span className="flex-1 text-sm font-medium">{serviceTitle}</span><ArrowUpRight size={16} className={activeService === i ? 'text-[#82956c]' : 'opacity-40'} /></button>; })}</div></div>
-              <article className="flex min-h-[470px] flex-col justify-between rounded-[2rem] bg-[#171a19] p-7 text-white sm:p-10"><div><div className="flex items-center justify-between text-[10px] uppercase tracking-[.18em] text-white/40"><span>0{activeService + 1} / 04</span><span>AHMED MOHY ✳</span></div><h3 className="mt-14 max-w-lg text-4xl font-semibold leading-tight tracking-[-.055em] sm:text-5xl">{t.categories[activeService]}</h3><p className="mt-5 max-w-xl text-sm leading-7 text-white/60">{t.serviceDetails[activeService][0]}</p><div className="mt-10 grid gap-7 border-t border-white/10 pt-7 sm:grid-cols-2"><div><span className="text-[9px] uppercase tracking-[.18em] text-[#c4d39e]">{t.solve}</span><p className="mt-3 text-sm leading-6 text-white/65">{t.serviceDetails[activeService][1]}</p></div><div><span className="text-[9px] uppercase tracking-[.18em] text-[#c4d39e]">{t.receive}</span><p className="mt-3 text-sm leading-6 text-white/65">{t.serviceDetails[activeService][2]}</p></div></div><div className="mt-7 grid gap-6 border-t border-white/10 pt-6 sm:grid-cols-2"><div><span className="text-[9px] uppercase tracking-[.18em] text-[#56e5ff]">{t.connectLabel}</span><p className="mt-3 text-xs leading-6 text-white/60">{t.serviceDetails[activeService][3]}</p></div><div><span className="text-[9px] uppercase tracking-[.18em] text-[#56e5ff]">{t.projectLabel}</span><a href={serviceReferences[activeService].href} className="mt-3 inline-flex items-center gap-2 text-sm text-white hover:text-[#56e5ff]">{serviceReferences[activeService].label}<ArrowUpRight size={14} /></a><p className="mt-2 text-xs leading-6 text-white/55">{t.serviceDetails[activeService][4]}</p></div></div></div><div className="mt-8 flex flex-wrap gap-3"><a href="#contact" className="inline-flex min-h-12 items-center gap-2 rounded-full bg-[#56e5ff] px-5 text-xs font-semibold text-[#0b0d12] transition hover:bg-white">{t.inquire}<ArrowUpRight size={15} /></a><a href={site.whatsapp} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 items-center gap-2 rounded-full border border-white/20 px-5 text-xs font-semibold text-white transition hover:bg-white/10">WhatsApp<ArrowUpRight size={15} /></a></div></article>
+          <div className={s.showcase}>
+            <a href={current.liveUrl} target="_blank" rel="noopener noreferrer" className={s.browser}>
+              <span className={s.browserBar} dir="ltr">
+                <i /><i /><i />
+                <span>{new URL(current.liveUrl).hostname.replace('www.', '')}</span>
+                <ArrowUpRight size={14} />
+              </span>
+              <img key={current.slug} src={current.previewImage} alt={tr(current.imageAlt)} width={1200} height={675} />
+            </a>
+            <div className={s.tabs} role="group" aria-label={ar ? 'اختر مشروعًا' : 'Choose a project'}>
+              {featured.map((project, i) => (
+                <button key={project.slug} type="button" aria-pressed={preview === i} onClick={() => setPreview(i)}>{project.name}</button>
+              ))}
             </div>
           </div>
         </section>
 
-        
-
-        <section id="work" className="bg-[#f4f1e9] py-24 sm:py-32">
-          <div className="mx-auto max-w-[1240px] px-5 sm:px-8 lg:px-12">
-            <p className="mb-7 text-[10px] font-semibold uppercase tracking-[.2em] text-[#828579]">{t.workTag}</p>
-            <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between"><div><h2 className="text-5xl font-semibold tracking-[-.065em] sm:text-6xl">{t.workTitle}</h2><p className="mt-5 max-w-xl text-sm leading-7 text-[#777970]">{t.workIntro}</p></div><label className="flex min-h-11 items-center gap-2 rounded-full border border-black/15 px-4"><Search size={15} className="text-[#898b82]" /><input value={query} onChange={(e) => setQuery(e.target.value)} aria-label={ar ? 'ابحث في المشاريع' : 'Search projects'} placeholder={ar ? 'ابحث في المشاريع' : 'Search projects'} className="w-40 bg-transparent text-xs outline-none placeholder:text-[#96988f]" /></label></div>
-            <div className="mt-9 flex flex-wrap gap-2">{(Object.keys(categoryLabels) as Category[]).map((category) => <button key={category} onClick={() => setActiveCategory(category)} aria-pressed={activeCategory === category} className={`rounded-full border px-4 py-2.5 text-[11px] transition ${activeCategory === category ? 'border-[#171a19] bg-[#171a19] text-white' : 'border-black/15 text-[#777970] hover:border-black/40'}`}>{ar ? categoryLabels[category].ar : categoryLabels[category].en}</button>)}</div>
-            <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{visibleProjects.map((project, index) => <article key={project.slug} className="group overflow-hidden rounded-[1.5rem] border border-black/8 bg-white/60 transition hover:-translate-y-1 hover:bg-white hover:shadow-[0_24px_60px_rgba(25,30,25,.08)]"><a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="block"><div className="relative aspect-[4/3] overflow-hidden bg-[#e3e0d6]"><Image src={project.previewImage} alt={ar ? translateProjectContent(project.imageAlt) : project.imageAlt} fill sizes="(max-width: 768px) 100vw, 33vw" className="h-full w-full object-cover transition duration-700 group-hover:scale-[1.04]" /><span className="absolute start-4 top-4 rounded-full border border-white/50 bg-[#f4f1e9]/90 px-3 py-1.5 text-[9px] font-medium text-[#353a34]">{ar ? translateProjectContent(project.tag) : project.tag}</span><span className="absolute bottom-4 end-4 grid h-10 w-10 place-items-center rounded-full bg-[#171a19] text-white transition group-hover:bg-[#c4d39e] group-hover:text-[#171a19]"><ArrowUpRight size={17} /></span></div><div className="p-5"><div className="flex items-start justify-between gap-3"><h3 className="text-lg font-semibold tracking-[-.035em]">{ar ? translateProjectContent(project.name) : project.name}</h3><span className="text-[9px] text-[#96988f]">0{index + 1}</span></div><p className="mt-3 line-clamp-3 text-xs leading-6 text-[#777970]">{ar ? translateProjectContent(project.description) : project.description}</p><div className="mt-5 flex flex-wrap gap-1.5">{project.technologies.slice(0, 3).map((technology) => <span key={technology} className="rounded-full bg-[#e9e7df] px-2.5 py-1 text-[9px] text-[#65695f]">{technology}</span>)}</div><span className="mt-6 inline-flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[.12em]">{t.viewProject}<ArrowUpRight size={13} /></span></div></a><a href={'/work/' + project.slug} className="mx-5 mb-5 inline-flex min-h-10 items-center gap-2 text-[10px] font-semibold uppercase tracking-[.12em] text-[#555b50] hover:text-[#171a19]">{t.caseStudy}<ArrowUpRight size={13} /></a></article>)}</div>
-            {visibleProjects.length === 0 && <p className="py-16 text-center text-sm text-[#777970]">{ar ? 'لا توجد نتائج مطابقة.' : 'No matching projects found.'}</p>}
+        <section id="about" className={s.soft}>
+          <div className={`${s.wrap} ${s.split}`}>
+            <h2>{t.aboutTitle}</h2>
+            <div>
+              <p className={s.lead}>{t.aboutText}</p>
+              <ul className={s.checks}>
+                {t.principles.map((item) => <li key={item}><Check size={18} aria-hidden="true" />{item}</li>)}
+              </ul>
+            </div>
           </div>
         </section>
 
-        
+        <section id="services" className={s.section}>
+          <div className={s.wrap}>
+            <h2>{t.serviceTitle}</h2>
+            <div className={s.rows}>
+              {t.categories.map((title, i) => (
+                <article key={title} className={s.row}>
+                  <h3>{title}</h3>
+                  <p>{t.serviceDetails[i][0]}</p>
+                  <a href="#contact" onClick={() => setService(title)}>{t.inquire}<ArrowUpRight size={16} /></a>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
 
-        
+        <section className={s.dark}>
+          <div className={`${s.wrap} ${s.split}`}>
+            <div>
+              <h2>{t.whyTitle}</h2>
+              <p className={s.lead}>{t.whyText}</p>
+            </div>
+            <ul className={s.checks}>
+              {t.whyPoints.map((item) => <li key={item}><Check size={18} aria-hidden="true" />{item}</li>)}
+            </ul>
+          </div>
+        </section>
 
-        
+        <section id="work" className={s.section}>
+          <div className={s.wrap}>
+            <h2>{t.workTitle}</h2>
+            <p className={s.intro}>{t.workIntro}</p>
+            <div className={s.projects}>
+              {shown.map((project) => (
+                <article key={project.slug} className={s.project}>
+                  <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className={s.shot}>
+                    <img src={project.previewImage} alt={tr(project.imageAlt)} width={1200} height={675} loading="lazy" />
+                  </a>
+                  <p className={s.tag}>{tr(project.tag)}</p>
+                  <h3>{project.name}</h3>
+                  <p>{tr(project.description)}</p>
+                  <Link href={`/work/${project.slug}`}>{t.caseStudy}<ArrowUpRight size={16} /></Link>
+                </article>
+              ))}
+            </div>
+            {projects.length > 4 && (
+              <button type="button" className={`${s.button} ${s.secondary} ${s.more}`} onClick={() => setShowAll(!showAll)}>
+                {showAll ? (ar ? 'عرض أقل' : 'Show fewer') : (ar ? 'عرض كل المشاريع' : `Show all ${projects.length} projects`)}
+              </button>
+            )}
+          </div>
+        </section>
 
-        <section id="process" className="bg-[#f4f1e9] py-24 sm:py-32"><div className="mx-auto max-w-[1240px] px-5 sm:px-8 lg:px-12"><p className="mb-7 text-[10px] font-semibold uppercase tracking-[.2em] text-[#828579]">{t.processTag}</p><div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between"><h2 className="max-w-xl text-5xl font-semibold leading-[1.02] tracking-[-.065em] sm:text-6xl">{t.processTitle}</h2><p className="max-w-sm text-sm leading-7 text-[#777970]">{t.processIntro}</p></div><div className="mt-16 grid gap-8 border-t border-black/10 pt-8 sm:grid-cols-2 lg:grid-cols-4">{process.map((item, i) => <article key={item.step}><span className="text-[10px] text-[#8b9b70]">0{i + 1}</span><div className="my-8 h-px w-full bg-black/15"><i className="block h-px w-10 bg-[#8b9b70]" /></div><h3 className="text-2xl font-semibold tracking-[-.04em]">{ar ? ['اكتشف','صمّم','ابنِ','طوّر'][i] : item.title}</h3><p className="mt-3 text-xs leading-6 text-[#777970]">{ar ? ['فهم العلامة التجارية والمنتج والتحدي قبل بدء التصميم.','تخطيط تجربة المستخدم والبنية والاتجاه البصري.','بناء المنتج على أساس سريع وسهل الوصول والصيانة.','التحسين والتطوير بعد الإطلاق لتحقيق نتائج أفضل.'][i] : item.text}</p></article>)}</div></div></section>
+        <section id="process" className={s.soft}>
+          <div className={s.wrap}>
+            <h2>{t.processTitle}</h2>
+            <ol className={s.steps}>
+              {steps.map((step, i) => (
+                <li key={step.step}>
+                  <span>{i + 1}</span>
+                  <h3>{ar ? arSteps[i][0] : step.title}</h3>
+                  <p>{ar ? arSteps[i][1] : step.text}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
 
-        
+        <section className={s.section}>
+          <div className={`${s.wrap} ${s.split}`}>
+            <h2>{t.faqTitle}</h2>
+            <div className={s.faq}>
+              {t.faqs.map(([question, answer]) => (
+                <details key={question}>
+                  <summary>{question}<Plus size={18} aria-hidden="true" /></summary>
+                  <p>{answer}</p>
+                </details>
+              ))}
+            </div>
+          </div>
+        </section>
 
-        <section className="bg-[#e7e4da] py-24 sm:py-32"><div className="mx-auto grid max-w-[1240px] gap-12 px-5 sm:px-8 lg:grid-cols-[.8fr_1.2fr] lg:px-12"><div><p className="mb-7 text-[10px] font-semibold uppercase tracking-[.2em] text-[#828579]">{t.faqTag}</p><h2 className="max-w-md text-5xl font-semibold leading-[1.02] tracking-[-.065em] sm:text-6xl">{t.faqTitle}</h2></div><div className="divide-y divide-black/10 border-y border-black/10">{t.faqs.map(([question, answer]) => <details key={question} className="group py-5"><summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-medium">{question}<ChevronDown size={17} className="shrink-0 transition group-open:rotate-180" /></summary><p className="max-w-2xl pt-4 text-xs leading-7 text-[#777970]">{answer}</p></details>)}</div></div></section>
+        <section id="contact" className={s.dark}>
+          <div className={`${s.wrap} ${s.split}`}>
+            <div>
+              <h2>{t.contactTitle}</h2>
+              <p className={s.lead}>{t.contactText}</p>
+              <a href={site.whatsapp} target="_blank" rel="noopener noreferrer" className={`${s.button} ${s.primary}`}>WhatsApp</a>
+            </div>
+            <div className={s.formCard}>
+              <ContactForm defaultService={service} serviceOptions={t.categories} serviceLabel={t.contactForm.serviceLabel} labels={t.contactForm} locale={locale} />
+            </div>
+          </div>
+        </section>
+      </main>
 
-        <section id="contact" className="bg-[#171a19] py-24 text-white sm:py-32"><div className="mx-auto grid max-w-[1240px] gap-12 px-5 sm:px-8 lg:grid-cols-[1fr_.9fr] lg:items-end lg:px-12"><div><p className="mb-7 text-[10px] font-semibold uppercase tracking-[.2em] text-white/40">{t.contactTag}</p><h2 className="max-w-2xl text-5xl font-semibold leading-[.98] tracking-[-.07em] sm:text-7xl">{t.contactTitle}</h2><p className="mt-7 max-w-lg text-sm leading-7 text-white/60">{t.contactText}</p><a href={site.whatsapp} target="_blank" rel="noopener noreferrer" className="mt-8 inline-flex items-center gap-2 text-sm text-[#c4d39e] hover:text-white"><MessageCircle size={16} /> WhatsApp <ArrowUpRight size={15} /></a></div><div className="rounded-[1.5rem] bg-[#f4f1e9] p-6 text-[#171a19] sm:p-8"><ContactForm defaultService={t.categories[activeService]} serviceOptions={t.categories} serviceLabel={t.contactForm.serviceLabel} labels={t.contactForm} locale={locale} /></div></div></section>
-
-        <footer className="bg-[#111412] py-8 text-white"><div className="mx-auto flex max-w-[1240px] flex-col gap-4 px-5 text-[9px] uppercase tracking-[.16em] text-white/40 sm:flex-row sm:items-center sm:justify-between sm:px-8 lg:px-12"><a href="#top" className="text-base font-semibold tracking-[-.04em] text-white">AHMED MOHY ✳</a><span>© {new Date().getFullYear()} {site.shortName}. ALL RIGHTS RESERVED.</span><span>{t.footer}</span></div></footer>
-      </div>
-
-      <nav aria-label="Mobile navigation" className="fixed inset-x-3 bottom-[calc(.75rem+env(safe-area-inset-bottom))] z-[60] flex justify-center lg:hidden"><div className="flex max-w-full items-center gap-1 overflow-x-auto rounded-full border border-white/15 bg-[#171a19]/95 p-1.5 text-white shadow-2xl backdrop-blur-xl">{navIds.map((id, i) => <a key={id} href={`#${id}`} aria-current={activeNav === id ? 'location' : undefined} className={`shrink-0 rounded-full px-3 py-2.5 text-[10px] transition ${activeNav === id ? 'bg-white text-[#171a19]' : 'text-white/75 hover:bg-white/15 hover:text-white'}`}>{t.nav[i]}</a>)}</div></nav>
+      <footer className={s.footer}>
+        <div className={`${s.wrap} ${s.footerRow}`}>
+          <span>© {new Date().getFullYear()} {site.name}</span>
+          <div>
+            <a href={site.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <a href={site.github} target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a href={site.instagram} target="_blank" rel="noopener noreferrer">Instagram</a>
+            <a href={`mailto:${site.email}`}>{ar ? 'البريد' : 'Email'}</a>
+          </div>
+        </div>
+      </footer>
       <PortfolioChatbot />
-    </main>
+    </div>
   );
 }
