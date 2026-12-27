@@ -1,4 +1,4 @@
-import { ArrowDown, ArrowRight, ArrowUpRight, Bot, Code2, Layers3, ShoppingBag, Sparkles, Workflow } from 'lucide-react';
+import { ArrowDown, ArrowRight, ArrowUpRight, Bot, Code2, Layers3, MessageCircle, Phone, ShoppingBag, Sparkles, Workflow } from 'lucide-react';
 import { SiteNav } from './site-nav';
 import { WorkSection } from './work-section';
 import { ContactForm } from './contact-form';
@@ -42,6 +42,8 @@ export default function SiteServer() {
               <div className="mt-9 flex flex-wrap gap-3">
                 <a href="#work" className="wave-button wave-button-lime">Explore the work <ArrowUpRight size={16} /></a>
                 <a href="#contact" className="wave-button wave-button-outline">Let’s build something <ArrowRight size={16} /></a>
+                <a href={site.phoneHref} className="wave-button wave-button-outline"><Phone size={15} /> Call Ahmed</a>
+                <a href={site.whatsapp} target="_blank" rel="noopener noreferrer" className="wave-button wave-button-outline"><MessageCircle size={15} /> WhatsApp</a>
               </div>
             </div>
             <div className="wave-hero-art" aria-label="Abstract visual representing connected digital systems">

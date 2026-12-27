@@ -1,7 +1,7 @@
 'use client';
 
 import { FormEvent, useEffect, useState } from 'react';
-import { ArrowUpRight, Check, MessageCircle } from 'lucide-react';
+import { ArrowUpRight, Check, MessageCircle, Phone } from 'lucide-react';
 import { site } from '@/lib/site';
 
 type ContactFormLabels = {
@@ -96,6 +96,7 @@ export function ContactForm({
       </form>
       <p className="mt-3 text-[11px] leading-5 text-[var(--muted)]">{text.fallbackNote}</p>
       <a href={site.whatsapp} target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex items-center gap-2 text-sm text-[var(--ink-soft)] transition-colors hover:text-[var(--fg)]"><MessageCircle size={15} /> {text.whatsappLabel}</a>
+      <a href={site.phoneHref} className="mt-3 inline-flex items-center gap-2 text-sm text-[var(--ink-soft)] transition-colors hover:text-[var(--fg)]"><Phone size={15} /> {locale === 'ar' ? 'اتصل مباشرة: ' : 'Call directly: '}{site.phone}</a>
     </div>
   );
 }
