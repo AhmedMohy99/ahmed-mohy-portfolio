@@ -1,7 +1,7 @@
 'use client';
 
 import { FormEvent, useEffect, useRef, useState } from 'react';
-import { Bot, CalendarDays, CheckCircle2, MessageCircle, RefreshCw, Send, X } from 'lucide-react';
+import { Bot, Phone, CheckCircle2, MessageCircle, RefreshCw, Send, X } from 'lucide-react';
 import { site } from '@/lib/site';
 
 type Lang = 'en' | 'ar';
@@ -129,7 +129,7 @@ export function PortfolioChatbot() {
           {messages.length === 0 ? <div className="flex min-h-full flex-col justify-center py-2">
             <div className="rounded-2xl border border-[var(--line)] bg-[var(--panel)] p-4 sm:p-5"><p className="text-sm leading-relaxed text-[var(--ink-soft)]">{t.welcome}</p></div>
             <div className="mt-4"><div className="mb-2 flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[.14em] text-[var(--muted)]"><CheckCircle2 size={13} className="text-[var(--bronze)]" />{t.popular}</div><div className="grid gap-2">{t.starters.map((starter) => <button key={starter} type="button" onClick={() => ask(starter)} className="w-full rounded-xl border border-[var(--line)] bg-[var(--white)] px-4 py-3 text-start text-sm leading-6 transition hover:-translate-y-0.5 hover:border-[var(--line-strong)] hover:bg-[var(--panel)]">{starter}</button>)}</div></div>
-            <div className="mt-3 grid gap-2 sm:grid-cols-2"><a href={site.booking} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-[var(--fg)] px-4 py-3 text-sm text-white transition hover:-translate-y-0.5"><CalendarDays size={15} />{t.call}</a><a href="#live-sales-agent" onClick={() => setOpen(false)} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-[var(--line)] bg-[var(--white)] px-4 py-3 text-sm transition hover:-translate-y-0.5 hover:bg-[var(--panel)]"><MessageCircle size={15} />{t.live}</a></div>
+            <div className="mt-3 grid gap-2 sm:grid-cols-2"><a href={site.phoneHref} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-[var(--fg)] px-4 py-3 text-sm text-white transition hover:-translate-y-0.5"><Phone size={15} />{t.call}</a><a href="#live-sales-agent" onClick={() => setOpen(false)} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-[var(--line)] bg-[var(--white)] px-4 py-3 text-sm transition hover:-translate-y-0.5 hover:bg-[var(--panel)]"><MessageCircle size={15} />{t.live}</a></div>
           </div> : <div className="space-y-4 pb-2">
             {messages.map((message, index) => <div key={`${message.role}-${index}`} className={`flex ${message.role === 'user' ? 'justify-end' : 'justify-start'}`}><div className={`max-w-[88%] whitespace-pre-line rounded-2xl px-4 py-3 text-sm leading-relaxed shadow-sm ${message.role === 'user' ? 'rounded-br-md bg-[var(--fg)] text-white' : 'rounded-bl-md border border-[var(--line)] bg-[var(--panel)] text-[var(--ink-soft)]'}`}>{message.text}</div></div>)}
             {loading && <div className="flex items-center gap-2 rounded-2xl rounded-bl-md border border-[var(--line)] bg-[var(--panel)] px-4 py-3 text-sm text-[var(--muted)]"><span className="flex gap-1"><i className="h-1.5 w-1.5 animate-pulse rounded-full bg-current" /><i className="h-1.5 w-1.5 animate-pulse rounded-full bg-current [animation-delay:120ms]" /><i className="h-1.5 w-1.5 animate-pulse rounded-full bg-current [animation-delay:240ms]" /></span>{lang === 'ar' ? 'يكتب الآن…' : 'Thinking…'}</div>}
@@ -140,7 +140,7 @@ export function PortfolioChatbot() {
         <div className="shrink-0 border-t border-[var(--line)] bg-[var(--white)] p-3 sm:p-4">
           <div className="mb-3 flex gap-2 overflow-x-auto pb-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             <button type="button" onClick={restartChat} className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full border border-[var(--line)] px-3 text-xs text-[var(--muted)] hover:bg-[var(--panel)]"><RefreshCw size={12} />{t.restart}</button>
-            <a href={site.booking} target="_blank" rel="noopener noreferrer" className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full border border-[var(--line)] px-3 text-xs text-[var(--muted)] hover:bg-[var(--panel)]"><CalendarDays size={12} />{t.call}</a>
+            <a href={site.phoneHref} target="_blank" rel="noopener noreferrer" className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full border border-[var(--line)] px-3 text-xs text-[var(--muted)] hover:bg-[var(--panel)]"><Phone size={12} />{t.call}</a>
             <a href="#live-sales-agent" onClick={() => setOpen(false)} className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full border border-[var(--line)] px-3 text-xs text-[var(--muted)] hover:bg-[var(--panel)]"><MessageCircle size={12} />{t.live}</a>
           </div>
           <form onSubmit={submit} className="w-full">
