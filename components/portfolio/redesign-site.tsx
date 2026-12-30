@@ -11,6 +11,7 @@ import { site } from '@/lib/site';
 import { useLocale } from '@/locales/use-locale';
 import { portfolioCopy } from '@/locales/portfolio-copy';
 import { translateProjectContent } from '@/locales/project-content';
+import { CinematicLaptop } from './cinematic-laptop';
 import s from './redesign-site.module.css';
 
 const navIds = ['about', 'services', 'work', 'process', 'contact'] as const;
@@ -69,19 +70,16 @@ export default function RedesignSite() {
       </header>
 
       <main>
-        <section className={`${s.wrap} ${s.hero}`}>
-          <div>
-            <h1>{t.headlineA} {t.headlineB}.</h1>
-            <p className={s.lead}>{t.intro}</p>
-            <div className={s.actions}>
-              <a href="#contact" className={`${s.button} ${s.primary}`}>{t.contact}</a>
-              <a href="#work" className={`${s.button} ${s.secondary}`}>{t.explore}</a>
-            </div>
-            <p className={s.status}><i aria-hidden="true" />{t.available}</p>
-          </div>
+        <CinematicLaptop locale={locale} />
 
+        <section className={s.featuredStrip} aria-label={ar ? 'معاينة مشروع مميز' : 'Featured project preview'}>
+          <div className={s.featuredIntro}>
+            <p className={s.eyebrow}>{ar ? 'أعمال مختارة / معاينة مباشرة' : 'SELECTED WORK / LIVE PREVIEW'}</p>
+            <h2>{ar ? 'شاهد التجربة على أرض الواقع.' : 'A closer look at the work.'}</h2>
+            <p>{t.workIntro}</p>
+          </div>
           <div className={s.showcase}>
-            <a href={current.liveUrl} target="_blank" rel="noopener noreferrer" className={s.browser}>
+            <a href={current.liveUrl} target="_blank" rel="noopener noreferrer" className={s.browser} aria-label={ar ? 'افتح المشروع في نافذة جديدة' : 'Open featured project in a new tab'}>
               <span className={s.browserBar} dir="ltr">
                 <i /><i /><i />
                 <span>{new URL(current.liveUrl).hostname.replace('www.', '')}</span>
@@ -99,7 +97,7 @@ export default function RedesignSite() {
 
         <section id="about" className={s.soft}>
           <div className={`${s.wrap} ${s.split}`}>
-            <h2>{t.aboutTitle}</h2>
+            <p className={s.eyebrow}>{t.aboutTag}</p>\n            <h2>{t.aboutTitle}</h2>
             <div>
               <p className={s.lead}>{t.aboutText}</p>
               <ul className={s.checks}>
@@ -111,12 +109,18 @@ export default function RedesignSite() {
 
         <section id="services" className={s.section}>
           <div className={s.wrap}>
-            <h2>{t.serviceTitle}</h2>
-            <div className={s.rows}>
+            <div className={s.sectionHeading}>
+              <p className={s.eyebrow}>{t.serviceTag}</p>
+              <h2>{t.serviceTitle}</h2>
+              <p>{t.serviceIntro}</p>
+            </div>
+            <div className={s.serviceGrid}>
               {t.categories.map((title, i) => (
-                <article key={title} className={s.row}>
+                <article key={title} className={s.serviceCard}>
+                  <span className={s.cardIndex}>0{i + 1}</span>
                   <h3>{title}</h3>
                   <p>{t.serviceDetails[i][0]}</p>
+                  <p className={s.serviceOutcome}>{t.serviceDetails[i][2]}</p>
                   <a href="#contact" onClick={() => setService(title)}>{t.inquire}<ArrowUpRight size={16} /></a>
                 </article>
               ))}
@@ -124,10 +128,66 @@ export default function RedesignSite() {
           </div>
         </section>
 
+        <section id="ai-solutions" className={s.section}>
+          <div className={s.wrap}>
+            <div className={s.sectionHeading}>
+              <p className={s.eyebrow}>{t.aiTag}</p>
+              <h2>{t.aiTitle}</h2>
+              <p>{t.aiIntro}</p>
+            </div>
+            <div className={s.capabilityGrid}>
+              {t.aiItems.map(([name, description], i) => (
+                <article key={name} className={s.capabilityCard}>
+                  <span className={s.cardIndex}>0{i + 1}</span>
+                  <h3>{name}</h3>
+                  <p>{description}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className={s.soft}>
+          <div className={s.wrap}>
+            <div className={s.growthLayout}>
+              <div className={s.growthIntro}>
+                <p className={s.eyebrow}>{t.growthTag}</p>
+                <h2>{t.growthTitle}</h2>
+                <p>{t.growthText}</p>
+                <a href="#contact" className={s.textLink}>{t.contact}<ArrowUpRight size={16} /></a>
+              </div>
+              <div className={s.growthGrid}>
+                {t.growthServices.map(([name, description], i) => (
+                  <article key={name} className={s.growthCard}>
+                    <span className={s.cardIndex}>0{i + 1}</span>
+                    <h3>{name}</h3>
+                    <p>{description}</p>
+                  </article>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className={s.creativeSection}>
+          <div className={s.wrap}>
+            <div className={s.creativePanel}>
+              <div>
+                <p className={s.eyebrow}>{t.creativeTag}</p>
+                <h2>{t.creativeTitle}</h2>
+                <p>{t.creativeText}</p>
+              </div>
+              <div className={s.creativeLabels}>
+                {t.creativeLabels.map((label) => <span key={label}>{label}</span>)}
+              </div>
+            </div>
+          </div>
+        </section>
+
         <section className={s.dark}>
           <div className={`${s.wrap} ${s.split}`}>
             <div>
-              <h2>{t.whyTitle}</h2>
+              <p className={s.eyebrow}>{t.whyTag}</p>\n              <h2>{t.whyTitle}</h2>
               <p className={s.lead}>{t.whyText}</p>
             </div>
             <ul className={s.checks}>
@@ -138,7 +198,7 @@ export default function RedesignSite() {
 
         <section id="work" className={s.section}>
           <div className={s.wrap}>
-            <h2>{t.workTitle}</h2>
+            <p className={s.eyebrow}>{t.workTag}</p>\n            <h2>{t.workTitle}</h2>
             <p className={s.intro}>{t.workIntro}</p>
             <div className={s.projects}>
               {shown.map((project) => (
@@ -163,7 +223,7 @@ export default function RedesignSite() {
 
         <section id="process" className={s.soft}>
           <div className={s.wrap}>
-            <h2>{t.processTitle}</h2>
+            <p className={s.eyebrow}>{t.processTag}</p>\n            <h2>{t.processTitle}</h2>
             <ol className={s.steps}>
               {steps.map((step, i) => (
                 <li key={step.step}>
@@ -178,7 +238,7 @@ export default function RedesignSite() {
 
         <section className={s.section}>
           <div className={`${s.wrap} ${s.split}`}>
-            <h2>{t.faqTitle}</h2>
+            <p className={s.eyebrow}>{t.faqTag}</p>\n            <h2>{t.faqTitle}</h2>
             <div className={s.faq}>
               {t.faqs.map(([question, answer]) => (
                 <details key={question}>
@@ -193,7 +253,7 @@ export default function RedesignSite() {
         <section id="contact" className={s.dark}>
           <div className={`${s.wrap} ${s.split}`}>
             <div>
-              <h2>{t.contactTitle}</h2>
+              <p className={s.eyebrow}>{t.contactTag}</p>\n              <h2>{t.contactTitle}</h2>
               <p className={s.lead}>{t.contactText}</p>
               <a href={site.whatsapp} target="_blank" rel="noopener noreferrer" className={`${s.button} ${s.primary}`}>WhatsApp</a>
             </div>
@@ -210,7 +270,7 @@ export default function RedesignSite() {
           <div>
             <a href={site.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
             <a href={site.github} target="_blank" rel="noopener noreferrer">GitHub</a>
-            <a href={site.instagram} target="_blank" rel="noopener noreferrer">Instagram</a>
+            <a href={site.instagram} target="_blank" rel="noopener noreferrer">Instagram</a>\n            <a href="/insights">{ar ? "المقالات" : "Insights"}</a>\n            <a href={site.phoneHref}>{ar ? "اتصل" : "Call"}</a>
             <a href={`mailto:${site.email}`}>{ar ? 'البريد' : 'Email'}</a>
           </div>
         </div>
