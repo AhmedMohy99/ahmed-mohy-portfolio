@@ -440,7 +440,7 @@ html[dir='rtl'] .portfolio-sidebar-location{writing-mode:vertical-rl}
 .cinematic-scene{position:absolute;inset:0;z-index:1}
 .cinematic-scene canvas{display:block;width:100%!important;height:100%!important}
 .cinematic-worlds{position:absolute;z-index:4;inset:0;pointer-events:none}
-.cinematic-world{position:absolute;display:flex;align-items:center;gap:12px;width:min(260px,28vw);padding:14px 16px;border:1px solid rgba(86,229,255,.25);border-radius:16px;background:rgba(13,22,33,.82);backdrop-filter:blur(16px);box-shadow:0 12px 45px rgba(0,0,0,.2);opacity:0;visibility:hidden}
+.cinematic-world{position:absolute;display:flex;align-items:center;gap:12px;width:min(260px,28vw);padding:14px 16px;border:1px solid rgba(86,229,255,.25);border-radius:16px;background:rgba(13,22,33,.82);backdrop-filter:blur(16px);box-shadow:0 12px 45px rgba(0,0,0,.2);opacity:1;visibility:visible}
 .cinematic-world>span{display:grid;place-items:center;width:36px;height:36px;flex:none;border-radius:11px;background:rgba(86,229,255,.12);color:#56e5ff;font-size:20px}
 .cinematic-world strong{display:block;font-size:12px;font-weight:650;color:#fff}
 .cinematic-world small{display:block;margin-top:4px;color:rgba(255,255,255,.55);font-size:9px;line-height:1.45}
