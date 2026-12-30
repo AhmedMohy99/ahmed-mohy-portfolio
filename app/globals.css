@@ -618,3 +618,38 @@ html[dir=rtl] .cinematic-proof{letter-spacing:.03em}
   .cinematic-scroll-track i{animation:none}
   .cinematic-sunrise-wash,.cinematic-sun,.cinematic-horizon,.cinematic-sea-reflection{opacity:.8}
 }
+
+
+/* Fail-safe: the hero's essential content must never depend on GSAP or WebGL. */
+.cinematic-hero .cinematic-copy,
+.cinematic-hero .cinematic-copy *,
+.cinematic-hero .cinematic-worlds,
+.cinematic-hero .cinematic-world {
+  visibility: visible !important;
+}
+.cinematic-hero .cinematic-copy {
+  display: block !important;
+  opacity: 1 !important;
+  transform: none !important;
+  z-index: 20 !important;
+}
+.cinematic-hero .cinematic-copy h1,
+.cinematic-hero .cinematic-copy p,
+.cinematic-hero .cinematic-copy .cinematic-actions,
+.cinematic-hero .cinematic-copy .cinematic-proof {
+  opacity: 1 !important;
+  transform: none !important;
+}
+.cinematic-hero .cinematic-world {
+  opacity: 1 !important;
+  transform: none !important;
+}
+.cinematic-hero .cinematic-scene {
+  z-index: 1;
+}
+@media (max-width: 767px) {
+  .cinematic-hero .cinematic-copy {
+    width: auto !important;
+    inset-inline: 22px !important;
+  }
+}
