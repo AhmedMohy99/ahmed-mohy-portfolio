@@ -97,8 +97,10 @@ export default function RedesignSite() {
 
         <section id="about" className={s.soft}>
           <div className={`${s.wrap} ${s.split}`}>
-            <p className={s.eyebrow}>{t.aboutTag}</p>
-            <h2>{t.aboutTitle}</h2>
+            <div className={s.sectionTitle}>
+              <p className={s.eyebrow}>{t.aboutTag}</p>
+              <h2>{t.aboutTitle}</h2>
+            </div>
             <div>
               <p className={s.lead}>{t.aboutText}</p>
               <ul className={s.checks}>
@@ -242,8 +244,10 @@ export default function RedesignSite() {
 
         <section className={s.section}>
           <div className={`${s.wrap} ${s.split}`}>
-            <p className={s.eyebrow}>{t.faqTag}</p>
-            <h2>{t.faqTitle}</h2>
+            <div className={s.sectionTitle}>
+              <p className={s.eyebrow}>{t.faqTag}</p>
+              <h2>{t.faqTitle}</h2>
+            </div>
             <div className={s.faq}>
               {t.faqs.map(([question, answer]) => (
                 <details key={question}>
