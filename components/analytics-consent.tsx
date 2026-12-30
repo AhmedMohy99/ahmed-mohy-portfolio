@@ -28,7 +28,7 @@ export function AnalyticsConsent() {
   }, []);
 
   useEffect(() => {
-    if (consent !== 'accepted' || !pathname || lastPath.current === pathname) return;
+    if (consent !== 'accepted' || !pathname || pathname === '/admin' || pathname.startsWith('/admin/') || lastPath.current === pathname) return;
     lastPath.current = pathname;
 
     try {
@@ -63,6 +63,8 @@ export function AnalyticsConsent() {
     lastPath.current = '';
     setConsent(choice);
   };
+
+  if (pathname === '/admin' || pathname.startsWith('/admin/')) return null;
 
   if (consent !== 'unknown') {
     return (
