@@ -7,7 +7,6 @@ const ar: Record<string, string> = {
   "Astro website development": "تطوير الموقع باستخدام Astro",
   "Bilingual English and Arabic experience": "تجربة ثنائية اللغة بالعربية والإنجليزية",
   "RTL interface implementation": "تنفيذ واجهة من اليمين إلى اليسار",
-  "Responsive UX": "تجربة مستخدم متجاوبة",
   "Cloudflare Pages Functions": "وظائف Cloudflare Pages",
   "Guest enquiry flows": "مسارات استفسارات الضيوف",
   "The resort needed a modern bilingual digital presence that could present its accommodation, dining and experiences clearly while making it easy for guests to enquire from desktop and mobile.": "احتاج المنتجع إلى حضور رقمي حديث وثنائي اللغة يعرض الإقامة والمطاعم والتجارب بوضوح، ويسهّل على الضيوف إرسال الاستفسارات من الهاتف والكمبيوتر.",
