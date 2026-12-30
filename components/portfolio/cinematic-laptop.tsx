@@ -11,7 +11,15 @@ type Locale = PortfolioLocale;
 
 const LaptopCanvas = dynamic(() => import('./laptop-canvas').then((module) => module.LaptopCanvas), {
   ssr: false,
-  loading: () => <div className="absolute inset-0 laptop-canvas-fallback" aria-hidden="true" />,
+  loading: () => (
+    <div className="absolute inset-0 laptop-canvas-fallback" aria-hidden="true">
+      <div className="laptop-fallback-screen">
+        <strong>Ahmed Mohy</strong>
+        <p>Digital experiences, intelligent systems and measurable growth.</p>
+        <small>WEB DEVELOPMENT · AI · DIGITAL GROWTH</small>
+      </div>
+    </div>
+  ),
 });
 
 export function CinematicLaptop({ locale }: { locale: Locale }) {
@@ -60,16 +68,16 @@ export function CinematicLaptop({ locale }: { locale: Locale }) {
           start: 'top top',
           end: '+=420%',
           scrub: 1.15,
-          pin: true,
+          // Deep links (for example /#work) must not be trapped inside a pinned hero.\n          pin: !window.location.hash,
           anticipatePin: 1,
           invalidateOnRefresh: true,
         },
       });
 
       timeline.to(progress.current, { value: 1, ease: 'none', duration: 1 }, 0);
-      if (copy.current) {
-        timeline.to(copy.current, { autoAlpha: 0, y: -54, scale: 0.97, duration: 0.17, ease: 'power2.in' }, 0.04);
-      }
+      // Keep the headline and calls to action available throughout the scroll sequence.
+      // Hiding the only readable content made the hero appear completely blank on deep links
+      // and when ScrollTrigger restored a non-zero scroll position.
       if (sun.current) {
         timeline.fromTo(sun.current, { yPercent: 48, scale: 0.72, autoAlpha: 0.28 }, {
           yPercent: -22, scale: 1.18, autoAlpha: 1, duration: 0.52, ease: 'none',
@@ -90,11 +98,8 @@ export function CinematicLaptop({ locale }: { locale: Locale }) {
           autoAlpha: 0.85, scaleY: 1, duration: 0.58, ease: 'none',
         }, 0.2);
       }
-      timeline.fromTo(worldCards.current.filter(Boolean), {
-        autoAlpha: 0, y: 30, scale: 0.9,
-      }, {
-        autoAlpha: 1, y: 0, scale: 1, duration: 0.13, stagger: 0.045, ease: 'power2.out',
-      }, 0.79);
+      // World cards are visible by default so a restored/deep-linked scroll position
+      // can never leave the hero without any visible content.
     }, section);
 
     return () => context.revert();
