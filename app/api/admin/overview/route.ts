@@ -19,13 +19,15 @@ export async function GET() {
 
   const agentConfigured = Boolean(process.env.OPENAI_API_KEY?.trim());
   const databaseConfigured = isSupabaseConfigured();
-  const model = process.env.OPENAI_MODEL?.trim() || 'gpt-5.6-luna';
+  const model = process.env.OPENAI_MODEL?.trim() || 'gpt-6-luna';
+  const webSearchEnabled = process.env.OPENAI_AGENT_WEB_SEARCH === 'true';
 
   if (!databaseConfigured) {
     return NextResponse.json({
       databaseConfigured: false,
       agentConfigured,
       model,
+      webSearchEnabled,
       leadsTotal: 0,
       leadsNew: 0,
       pageViews7d: 0,
@@ -62,6 +64,7 @@ export async function GET() {
       databaseConfigured: true,
       agentConfigured,
       model,
+      webSearchEnabled,
       leadsTotal,
       leadsNew,
       pageViews7d,

@@ -23,7 +23,7 @@ const MAX_HISTORY_MESSAGES = 8;
 const MAX_REQUESTS_PER_WINDOW = 12;
 const RATE_LIMIT_WINDOW_MS = 60_000;
 const OPENAI_TIMEOUT_MS = 22_000;
-const MODEL = process.env.OPENAI_MODEL?.trim() || 'gpt-5.6-luna';
+const MODEL = process.env.OPENAI_MODEL?.trim() || 'gpt-6-luna';
 const rateLimit = new Map<string, { count: number; resetAt: number }>();
 
 const projectSummary = projects
@@ -115,7 +115,7 @@ function sanitizeHistory(value: unknown): ChatMessage[] {
 
 function getTools() {
   const tools: Array<Record<string, unknown>> = [inquiryTool];
-  if (process.env.OPENAI_AGENT_WEB_SEARCH !== 'false') tools.push({ type: 'web_search' });
+  if (process.env.OPENAI_AGENT_WEB_SEARCH === 'true') tools.push({ type: 'web_search' });
   return tools;
 }
 
@@ -231,6 +231,7 @@ async function callResponses(apiKey: string, input: unknown[], signal: AbortSign
       tools: getTools(),
       tool_choice: 'auto',
       max_output_tokens: 1200,
+      max_tool_calls: 2,
     }),
     signal,
   });
@@ -242,7 +243,7 @@ export async function GET() {
     {
       configured,
       model: configured ? MODEL : null,
-      webSearchEnabled: configured && process.env.OPENAI_AGENT_WEB_SEARCH !== 'false',
+      webSearchEnabled: configured && process.env.OPENAI_AGENT_WEB_SEARCH === 'true',
       leadCaptureReady: isSupabaseConfigured(),
     },
     { headers: { 'Cache-Control': 'no-store' } },
