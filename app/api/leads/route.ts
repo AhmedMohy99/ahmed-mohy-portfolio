@@ -8,6 +8,13 @@ const rateLimit = new Map<string, { count: number; resetAt: number }>();
 const WINDOW_MS = 10 * 60 * 1000;
 const MAX_REQUESTS = 5;
 
+function sameOrigin(request: Request) {
+  const origin = request.headers.get('origin');
+  const host = request.headers.get('host');
+  if (!origin || !host) return true;
+  try { return new URL(origin).host === host; } catch { return false; }
+}
+
 function isLimited(request: Request) {
   const key = request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || 'anonymous';
   const now = Date.now();
@@ -59,6 +66,7 @@ async function sendNotification(lead: {
 }
 
 export async function POST(request: Request) {
+  if (!sameOrigin(request)) return NextResponse.json({ error: 'forbidden' }, { status: 403 });
   if (isLimited(request)) return NextResponse.json({ error: 'rate_limited' }, { status: 429 });
   if (!isSupabaseConfigured()) return NextResponse.json({ error: 'inquiry_storage_not_configured' }, { status: 503 });
 
