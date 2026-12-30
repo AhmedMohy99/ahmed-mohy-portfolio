@@ -26,7 +26,6 @@ const ar: Record<string, string> = {
   'CSS3': 'CSS3',
   'JavaScript': 'JavaScript',
   'Cloudflare Workers': 'Cloudflare Workers',
-  'Cloudflare D1': 'Cloudflare D1',
   'REST APIs': 'واجهات REST API',
   'SVG and Canvas motion': 'حركة SVG وCanvas',
 
