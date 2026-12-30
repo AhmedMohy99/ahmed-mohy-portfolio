@@ -64,7 +64,17 @@ export function AnalyticsConsent() {
     setConsent(choice);
   };
 
-  if (consent !== 'unknown') return null;
+  if (consent !== 'unknown') {
+    return (
+      <button
+        type="button"
+        onClick={() => setConsent('unknown')}
+        className="fixed bottom-24 left-3 z-[94] rounded-full border border-white/10 bg-[#111923]/85 px-3 py-2 text-[10px] text-white/55 shadow-lg backdrop-blur hover:text-white sm:bottom-4"
+      >
+        {ar ? 'إعدادات الخصوصية' : 'Privacy settings'}
+      </button>
+    );
+  }
 
   const ar = locale === 'ar';
   return (
