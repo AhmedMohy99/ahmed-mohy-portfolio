@@ -7,8 +7,8 @@ This repository now includes a real server-side AI assistant, inquiry capture, a
 Add these Environment Variables to the Vercel project for Preview and Production:
 
 - `OPENAI_API_KEY` — a server-side OpenAI API key.
-- `OPENAI_MODEL` — optional; defaults to `gpt-5.6-luna`.
-- `OPENAI_AGENT_WEB_SEARCH` — optional; set to `true` to enable Responses API web search.
+- `OPENAI_MODEL` — optional; defaults to `gpt-6-luna`.
+- `OPENAI_AGENT_WEB_SEARCH` — optional; web search is off by default. Set to `true` only if you want the agent to search current public web information. Each search uses separately billed API tool calls and search-content tokens; see [OpenAI API pricing](https://platform.openai.com/pricing).
 
 The API key is never sent to the browser. The assistant uses the Responses API, grounded portfolio data, English/Arabic instructions, and an inquiry-capture function. It can search public web information when web search is enabled. It must not claim that a meeting is booked or an enquiry is saved unless the relevant integration confirms success.
 
