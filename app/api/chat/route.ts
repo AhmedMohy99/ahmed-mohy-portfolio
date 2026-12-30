@@ -4,6 +4,7 @@ import { site } from '@/lib/site';
 import { isSupabaseConfigured, supabaseRest } from '@/lib/supabase-rest';
 
 export const runtime = 'nodejs';
+export const maxDuration = 30;
 
 type Language = 'en' | 'ar';
 type ChatMessage = { role: 'user' | 'assistant'; content: string };
@@ -63,6 +64,13 @@ const inquiryTool = {
     required: ['name', 'email', 'phone', 'service', 'message', 'locale'],
   },
 } as const;
+
+function sameOrigin(request: Request) {
+  const origin = request.headers.get('origin');
+  const host = request.headers.get('host');
+  if (!origin || !host) return true;
+  try { return new URL(origin).host === host; } catch { return false; }
+}
 
 function getClientKey(request: Request) {
   return request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || 'anonymous';
@@ -242,6 +250,8 @@ export async function GET() {
 }
 
 export async function POST(request: Request) {
+  if (!sameOrigin(request)) return NextResponse.json({ mode: 'error', error: 'forbidden' }, { status: 403 });
+
   let message = '';
   let lang: Language = 'en';
 
