@@ -97,7 +97,8 @@ export default function RedesignSite() {
 
         <section id="about" className={s.soft}>
           <div className={`${s.wrap} ${s.split}`}>
-            <p className={s.eyebrow}>{t.aboutTag}</p>\n            <h2>{t.aboutTitle}</h2>
+            <p className={s.eyebrow}>{t.aboutTag}</p>
+            <h2>{t.aboutTitle}</h2>
             <div>
               <p className={s.lead}>{t.aboutText}</p>
               <ul className={s.checks}>
@@ -187,7 +188,8 @@ export default function RedesignSite() {
         <section className={s.dark}>
           <div className={`${s.wrap} ${s.split}`}>
             <div>
-              <p className={s.eyebrow}>{t.whyTag}</p>\n              <h2>{t.whyTitle}</h2>
+              <p className={s.eyebrow}>{t.whyTag}</p>
+              <h2>{t.whyTitle}</h2>
               <p className={s.lead}>{t.whyText}</p>
             </div>
             <ul className={s.checks}>
@@ -198,7 +200,8 @@ export default function RedesignSite() {
 
         <section id="work" className={s.section}>
           <div className={s.wrap}>
-            <p className={s.eyebrow}>{t.workTag}</p>\n            <h2>{t.workTitle}</h2>
+            <p className={s.eyebrow}>{t.workTag}</p>
+            <h2>{t.workTitle}</h2>
             <p className={s.intro}>{t.workIntro}</p>
             <div className={s.projects}>
               {shown.map((project) => (
@@ -223,7 +226,8 @@ export default function RedesignSite() {
 
         <section id="process" className={s.soft}>
           <div className={s.wrap}>
-            <p className={s.eyebrow}>{t.processTag}</p>\n            <h2>{t.processTitle}</h2>
+            <p className={s.eyebrow}>{t.processTag}</p>
+            <h2>{t.processTitle}</h2>
             <ol className={s.steps}>
               {steps.map((step, i) => (
                 <li key={step.step}>
@@ -238,7 +242,8 @@ export default function RedesignSite() {
 
         <section className={s.section}>
           <div className={`${s.wrap} ${s.split}`}>
-            <p className={s.eyebrow}>{t.faqTag}</p>\n            <h2>{t.faqTitle}</h2>
+            <p className={s.eyebrow}>{t.faqTag}</p>
+            <h2>{t.faqTitle}</h2>
             <div className={s.faq}>
               {t.faqs.map(([question, answer]) => (
                 <details key={question}>
@@ -253,7 +258,8 @@ export default function RedesignSite() {
         <section id="contact" className={s.dark}>
           <div className={`${s.wrap} ${s.split}`}>
             <div>
-              <p className={s.eyebrow}>{t.contactTag}</p>\n              <h2>{t.contactTitle}</h2>
+              <p className={s.eyebrow}>{t.contactTag}</p>
+              <h2>{t.contactTitle}</h2>
               <p className={s.lead}>{t.contactText}</p>
               <a href={site.whatsapp} target="_blank" rel="noopener noreferrer" className={`${s.button} ${s.primary}`}>WhatsApp</a>
             </div>
@@ -270,7 +276,9 @@ export default function RedesignSite() {
           <div>
             <a href={site.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
             <a href={site.github} target="_blank" rel="noopener noreferrer">GitHub</a>
-            <a href={site.instagram} target="_blank" rel="noopener noreferrer">Instagram</a>\n            <a href="/insights">{ar ? "المقالات" : "Insights"}</a>\n            <a href={site.phoneHref}>{ar ? "اتصل" : "Call"}</a>
+            <a href={site.instagram} target="_blank" rel="noopener noreferrer">Instagram</a>
+            <a href="/insights">{ar ? "المقالات" : "Insights"}</a>
+            <a href={site.phoneHref}>{ar ? "اتصل" : "Call"}</a>
             <a href={`mailto:${site.email}`}>{ar ? 'البريد' : 'Email'}</a>
           </div>
         </div>
