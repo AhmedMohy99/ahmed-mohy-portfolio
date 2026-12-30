@@ -13,7 +13,7 @@ type Lead = {
   message: string; status: string; notes: string; locale: string; created_at: string;
 };
 type Summary = {
-  databaseConfigured: boolean; agentConfigured: boolean; model: string;
+  databaseConfigured: boolean; agentConfigured: boolean; model: string; webSearchEnabled: boolean;
   leadsTotal: number; leadsNew: number; pageViews7d: number;
   recentLeads: Lead[]; eventsByDay: Array<{ day: string; count: number }>;
 };
