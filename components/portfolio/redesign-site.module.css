@@ -23,7 +23,9 @@
 .wrap{width:min(1200px,100% - 48px);margin-inline:auto}
 .eyebrow{margin:0 0 14px;color:var(--teal);font-size:.68rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase}
 .page[dir='rtl'] .eyebrow{letter-spacing:0}
-.sectionHeading{max-width:760px;margin-bottom:42px}\n.sectionTitle{max-width:620px}\n.sectionTitle h2{max-width:600px}
+.sectionHeading{max-width:760px;margin-bottom:42px}
+.sectionTitle{max-width:620px}
+.sectionTitle h2{max-width:600px}
 .sectionHeading>p:last-child{max-width:66ch;margin-top:16px;color:var(--muted);font-size:1rem}
 .sectionHeading h2{max-width:760px}
 
