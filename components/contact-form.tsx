@@ -35,14 +35,14 @@ export function ContactForm({
   locale = 'en',
 }: ContactFormProps = {}) {
   const text: ContactFormLabels = {
-    intro: 'Have a product, store, AI idea or digital experience in mind? Share a few details and your mail app will open a ready-to-send inquiry.',
+    intro: 'Have a product, store, AI idea or digital experience in mind? Share a few details and submit your inquiry securely. If online submission is not configured, your email app opens as a fallback.',
     serviceLabel,
     servicePlaceholder: 'Select a service',
     emailPlaceholder: 'Your email',
     projectPlaceholder: 'A little about your project (optional)',
     prepareLabel: 'Prepare project inquiry',
     openedLabel: 'Email opened',
-    fallbackNote: 'This opens your email app with the details filled in; it does not send anything automatically.',
+    fallbackNote: 'Your inquiry is saved when the secure form connection is configured. Otherwise, a prepared email opens as a fallback; it is not sent automatically.',
     whatsappLabel: 'Prefer WhatsApp? Let’s talk.',
     formLabel: 'Project inquiry',
     emailLabel: 'Your email',
