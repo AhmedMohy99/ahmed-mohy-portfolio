@@ -7,6 +7,30 @@ export type Project = {
 const liveShot = (url: string) => `https://image.thum.io/get/width/1200/crop/675/noanimate/maxAge/168/${url}`;
 
 export const projects: Project[] = [
+  {
+    slug: 'sharks-bay-oasis',
+    name: "Shark's Bay Oasis",
+    category: ['web', 'uiux'],
+    tag: 'Hospitality · Bilingual resort website',
+    url: 'https://sharksbayoasis.com/',
+    liveUrl: 'https://sharksbayoasis.com/',
+    featured: true,
+    image: liveShot('https://sharksbayoasis.com/'),
+    previewImage: liveShot('https://sharksbayoasis.com/'),
+    imageAlt: "Shark's Bay Oasis resort website preview",
+    description: 'A bilingual resort website for Shark’s Bay Oasis in Sharm El Sheikh, bringing accommodation, dining, experiences and guest enquiries into a clear, responsive digital experience.',
+    role: 'Website engineering · UX/UI · Platform integration',
+    services: ['Astro website development', 'Bilingual English and Arabic experience', 'RTL interface implementation', 'Responsive UX', 'Cloudflare Pages Functions', 'Guest enquiry flows'],
+    challenge: 'The resort needed a modern bilingual digital presence that could present its accommodation, dining and experiences clearly while making it easy for guests to enquire from desktop and mobile.',
+    approach: [
+      'Built a structured Astro website with English and Arabic page experiences, including right-to-left layout support.',
+      'Created responsive resort sections for accommodation, dining, experiences, gallery and guest information.',
+      'Implemented a cinematic homepage introduction and motion-led visual details with reduced-motion support.',
+      'Connected Cloudflare Pages Functions for enquiry handling and supporting site services.'
+    ],
+    outcome: 'A cohesive bilingual resort website with structured resort content, responsive layouts, guest enquiry paths and a cinematic homepage introduction. No conversion or revenue impact is claimed without verified analytics.',
+    technologies: ['Astro 5', 'TypeScript', 'Cloudflare Pages', 'Pages Functions', 'Cloudflare D1', 'CSS', 'AVIF / WebP']
+  },
   { slug:'laro-cosmetics', name:'LARO Cosmetics', category:['ecommerce','shopify','uiux'], tag:'Beauty · Shopify', url:'https://laro-cosmetics.com', liveUrl:'https://laro-cosmetics.com', featured:true, image:liveShot('https://laro-cosmetics.com'), previewImage:liveShot('https://laro-cosmetics.com'), imageAlt:'LARO Cosmetics website preview', description:'A beauty commerce storefront rebuilt around product clarity — cleaner navigation, faster browsing and a shopping journey that respects the product.', role:'Shopify development · UI/UX · Conversion', services:['Shopify build','UI/UX design','Storefront UX','Product merchandising','Conversion review'], challenge:'The catalog was hard to browse on mobile, and the storefront did not reflect the quality of the products it was selling.', approach:['Restructured navigation and collections around how customers actually shop for beauty products.','Rebuilt product and collection templates for a calmer, more premium presentation.','Tightened the mobile checkout path to remove friction between browsing and buying.'], outcome:'A storefront that feels considered rather than templated, with a clearer path from discovery to checkout.', technologies:['Shopify','Liquid','JavaScript','CSS'] },
   { slug:'saffa-fashion', name:'Saffa Fashion', category:['ecommerce','web','uiux'], tag:'Fashion · Web', url:'https://www.saffafashion.shop', liveUrl:'https://www.saffafashion.shop', featured:true, image:liveShot('https://www.saffafashion.shop'), previewImage:liveShot('https://www.saffafashion.shop'), imageAlt:'Saffa Fashion website preview', description:'A fashion storefront built product-first, with responsive galleries and a cart experience designed for mobile shoppers.', role:'Web development · UI/UX · E-commerce', services:['Next.js build','Responsive UX','Product gallery UI','Cart experience'], challenge:'The brand needed a storefront that could present a growing product range clearly across every screen size, without slowing the site down.', approach:['Built a component-based front end so new products and collections drop in without design debt.','Designed product galleries and detail pages around imagery rather than clutter.','Prioritised load speed on mobile, where most of the brand’s traffic converts.'], outcome:'A fast, modern storefront structured around product discovery and mobile-first browsing.', technologies:['Next.js','React','CSS'] },
   { slug:'zrex', name:'ZREX', category:['ecommerce','web'], tag:'Fashion · Commerce', url:'https://zrexeg.com', liveUrl:'https://zrexeg.com', featured:false, image:liveShot('https://zrexeg.com'), previewImage:liveShot('https://zrexeg.com'), imageAlt:'ZREX website preview', description:'Fashion commerce and product experience work focused on a clear path from discovery to purchase.', role:'Web · E-commerce · Product experience', services:['E-commerce build','Product UI','Responsive design','Conversion review'], challenge:'The storefront needed a clearer, faster route from product discovery to checkout.', approach:['Simplified product and collection layouts for faster scanning on mobile.','Reviewed the checkout flow and removed unnecessary steps.'], outcome:'A product-focused digital presence built for easier browsing and stronger commercial presentation.', technologies:['E-commerce platform','CSS'] },

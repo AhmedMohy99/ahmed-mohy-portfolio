@@ -12,6 +12,7 @@ import { useLocale } from '@/locales/use-locale';
 import { portfolioCopy } from '@/locales/portfolio-copy';
 import { translateProjectContent } from '@/locales/project-content';
 import { CinematicLaptop } from './cinematic-laptop';
+import { ProjectCard } from './project-card';
 import s from './redesign-site.module.css';
 
 const navIds = ['about', 'services', 'work', 'process', 'contact'] as const;
@@ -206,17 +207,13 @@ export default function RedesignSite() {
             <h2>{t.workTitle}</h2>
             <p className={s.intro}>{t.workIntro}</p>
             <div className={s.projects}>
-              {shown.map((project) => (
-                <article key={project.slug} className={s.project}>
-                  <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className={s.shot}>
-                    <img src={project.previewImage} alt={tr(project.imageAlt)} width={1200} height={675} loading="lazy" />
-                  </a>
-                  <p className={s.tag}>{tr(project.tag)}</p>
-                  <h3>{project.name}</h3>
-                  <p>{tr(project.description)}</p>
-                  <Link href={`/work/${project.slug}`}>{t.caseStudy}<ArrowUpRight size={16} /></Link>
-                </article>
-              ))}
+              {shown.map((project) => <ProjectCard key={project.slug} project={project} />)}
+            </div>
+            <div className="mt-8 flex flex-wrap items-center justify-between gap-4">
+              <p className="text-sm text-[var(--muted)]">{ar ? 'مشاريع مختارة وتجارب رقمية من قطاعات مختلفة.' : 'Selected digital experiences across different industries.'}</p>
+              <Link href="/work" className="inline-flex items-center gap-2 text-sm font-semibold text-[var(--fg)] hover:text-[var(--accent)]">
+                {ar ? 'استكشف كل الأعمال' : 'Explore all work'} <ArrowUpRight size={15} />
+              </Link>
             </div>
             {projects.length > 4 && (
               <button type="button" className={`${s.button} ${s.secondary} ${s.more}`} onClick={() => setShowAll(!showAll)}>
