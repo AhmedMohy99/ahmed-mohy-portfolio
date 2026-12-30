@@ -566,6 +566,6 @@ html[dir='rtl'] .portfolio-sidebar-location{writing-mode:vertical-rl}
 }
 @keyframes cyber-mobile-float{0%,100%{transform:translate(-50%,-50%) perspective(900px) rotateY(-8deg) rotateX(2deg)}50%{transform:translate(-50%,-54%) perspective(900px) rotateY(-3deg) rotateX(0deg)}}
 @media(prefers-reduced-motion:reduce){
-  .cyber-orbit,.cyber-cell,.cyber-laptop,.cyber-core,.cyber-data-bars i,.cyber-world,.cyber-bottomline b,.cyber-glow,.cyber-particle{animation:none!important}
+  .cyber-orbit,.cyber-cell,.cyber-laptop,.cyber-core,.cyber-core::before,.cyber-core::after,.cyber-data-bars i,.cyber-world,.cinematic-bottomline b,.cyber-glow,.cyber-particle{animation:none!important}
   .cyber-laptop{transform:translate(-50%,-48%) perspective(1200px) rotateY(-10deg)}
 }
