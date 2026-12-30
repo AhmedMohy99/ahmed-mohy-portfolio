@@ -10,6 +10,7 @@ export function AnalyticsConsent() {
   const [consent, setConsent] = useState<Consent>('unknown');
   const [locale, setLocale] = useState<'en' | 'ar'>('en');
   const lastPath = useRef('');
+  const ar = locale === 'ar';
 
   useEffect(() => {
     try {
@@ -78,7 +79,6 @@ export function AnalyticsConsent() {
     );
   }
 
-  const ar = locale === 'ar';
   return (
     <aside
       dir={ar ? 'rtl' : 'ltr'}
